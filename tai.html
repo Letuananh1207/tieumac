@@ -232,7 +232,7 @@
   @keyframes chay { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
-  .cuoi { position: relative; margin-top: 0; padding-bottom: max(230px, calc(100vw / 4.5)); overflow: hidden; background: #2E3A5C; color: #fff; }
+  .cuoi { position: relative; margin-top: 0; padding-bottom: 56px; overflow: hidden; background: #2E3A5C; color: #fff; }
   .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(230px, calc(100vw / 4.5)); object-fit: cover; object-position: 50% 100%; }
   .cuoi .khung { position: relative; z-index: 2; text-align: center; padding-top: 44px; }
   .cuoi h2 { font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 6px; color: #fff; }
@@ -247,10 +247,10 @@
   .cuoi .tm-cuoi img { width: 100%; animation: vay 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
   .meo { font-size: 12px; color: var(--nhat); margin: 10px 0 0; }
 
-  footer { text-align: center; font-size: 14px; color: var(--nhat); padding: 26px 20px 12px; }
-  footer a { margin: 0 8px; color: var(--nhat); }
-  .lien-he { margin: 0 auto 14px; max-width: 46ch; font-size: 15px; color: var(--muc); }
-  .lien-he a { margin: 0; color: var(--do); font-weight: 700; white-space: nowrap; }
+  footer { text-align: center; font-size: 14px; color: rgba(255,255,255,.6); padding: 8px 20px 22px; background: #2E3A5C; }
+  footer a { margin: 0 8px; color: rgba(255,255,255,.75); }
+  .lien-he { margin: 0 auto 14px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.15); max-width: 46ch; font-size: 15px; color: #fff; }
+  .lien-he a { margin: 0; color: #f2c86a; font-weight: 700; white-space: nowrap; }
 
   /* Thanh tải cố định (điện thoại) */
   .thanh {
@@ -343,7 +343,6 @@
 </section>
 
 <section class="cuoi" id="tai-app">
-  <img class="canh" src="anh/canh_cuoi.svg" alt="" aria-hidden="true">
   <div class="khung">
     <h2 data-vao>Chữ đầu tiên đang đợi bạn.</h2>
     <p class="phu" data-vao style="--tre:.1s">Hoàn toàn miễn phí, không quảng cáo.</p>
@@ -356,7 +355,7 @@
   <p class="lien-he">Có câu hỏi hay góp ý? Viết cho Tiểu Mặc tại <a href="mailto:hotro.tieumac@gmail.com">hotro.tieumac@gmail.com</a> — mình đọc và trả lời từng thư.</p>
   <a href="index.html">Chính sách quyền riêng tư</a>
   <a href="dieu-khoan.html">Điều khoản</a>
-  <div style="margin-top:10px;font-weight:600;color:var(--muc)">Được làm bằng tất cả tâm huyết cho người Việt học chữ Hán.</div>
+  <div style="margin-top:10px;font-weight:600;color:#fff">Được làm bằng tất cả tâm huyết cho người Việt học chữ Hán.</div>
   <div style="margin-top:4px">© Tiểu Mặc Studio</div>
   <div style="margin-top:4px;font-size:12px">Dữ liệu nét chữ: <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data</a> (Arphic Public License)</div>
 </footer>
