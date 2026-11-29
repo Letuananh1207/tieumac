@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="troi2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7ece6"/>
+      <stop offset="1" stop-color="#f2ddd3"/>
+    </linearGradient>
+    <g id="may2">
+      <path d="M0 40 Q0 14 26 14 Q34 -6 60 0 Q80 -10 98 8 Q124 6 126 30 Q144 34 140 52 L4 52 Q-8 50 0 40 Z" fill="#fffdf8" stroke="#c49a8f" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <g id="den">
+      <path d="M0 0 V22" stroke="#1d1a16" stroke-width="3"/>
+      <ellipse cx="0" cy="44" rx="20" ry="24" fill="#d24b3a" stroke="#1d1a16" stroke-width="3"/>
+      <path d="M-8 68 h16 M0 68 v14" stroke="#e2b13c" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1600" height="700" fill="url(#troi2)"/>
+  <use href="#may2" x="180" y="110"/>
+  <use href="#may2" x="1300" y="80"/>
+  <use href="#may2" x="1060" y="190"/>
+  <!-- tường thành xa -->
+  <path d="M0 470 L300 440 L600 470 L1000 440 L1300 470 L1600 445 L1600 540 L0 540 Z" fill="#e6c9bd" stroke="#1d1a16" stroke-width="3"/>
+  <!-- cung điện -->
+  <g transform="translate(560 170)">
+    <rect x="60" y="210" width="360" height="190" fill="#d24b3a" stroke="#1d1a16" stroke-width="4"/>
+    <g stroke="#9b3227" stroke-width="5"><path d="M100 230 V390 M150 230 V390 M330 230 V390 M380 230 V390"/></g>
+    <rect x="200" y="290" width="80" height="110" fill="#7a2a22" stroke="#1d1a16" stroke-width="4"/>
+    <path d="M-10 218 L60 160 L420 160 L490 218 Z" fill="#e2b13c" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="110" y="96" width="260" height="66" fill="#d24b3a" stroke="#1d1a16" stroke-width="4"/>
+    <path d="M60 104 L120 50 L360 50 L420 104 Z" fill="#e2b13c" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <use href="#den" x="470" y="300"/>
+  <use href="#den" x="1130" y="300"/>
+  <!-- sân đỏ -->
+  <path d="M0 540 H1600 V700 H0 Z" fill="#c7584a" stroke="#1d1a16" stroke-width="3"/>
+  <path d="M0 600 H1600" stroke="#e9a99e" stroke-width="3"/>
+</svg>
