@@ -33,7 +33,6 @@
   body {
     margin: 0; background: var(--giay); color: var(--muc); overflow-x: hidden;
     font: 17px/1.6 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
   a { color: inherit; }
   img { max-width: 100%; }
@@ -44,7 +43,25 @@
   .giua { text-align: center; }
 
   /* ================= THANH TRÊN ================= */
-  .tren { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 16px 0; }
+  .tren { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: 12px 0; transition: background .25s, box-shadow .25s, padding .25s; }
+  .tren.noi { background: rgba(247,244,238,.96); box-shadow: 0 3px 0 var(--muc); padding: 8px 0; }
+  .nut-nho { display: flex; gap: 8px; }
+  .nut-nho a {
+    display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 11px; text-decoration: none;
+    background: var(--the); color: var(--muc); border: var(--vien); box-shadow: 3px 3px 0 var(--muc);
+    font-weight: 800; font-size: 15px; line-height: 1.05; transition: transform .08s, box-shadow .08s;
+  }
+  .nut-nho a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--muc); }
+  .nut-nho a:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--muc); }
+  .nut-nho a.chinh { background: var(--muc); color: #fff; }
+  .nut-nho svg { width: 20px; height: 20px; flex: none; }
+  .nut-nho small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .04em; opacity: .7; text-transform: uppercase; }
+  .dau-chu { text-align: center; margin: 0 auto; }
+  .dau-chu h1 { font-size: clamp(34px, 7.6vw, 76px); margin: 0 0 12px; }
+  .dau-chu h1 .do { display: inline; white-space: nowrap; }
+  .dau-chu .dong-nho { max-width: none; margin: 0 auto; }
+  .dong-nho { margin: 0; font-weight: 800; font-size: clamp(14px, 1.6vw, 18px); color: var(--nhat); letter-spacing: .02em; }
+  .dong-nho i { font-style: normal; color: var(--do); margin: 0 6px; }
   .tren .khung { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .02em; line-height: 1.2; }
   .logo img { width: 40px; height: 40px; border: var(--vien); }
@@ -234,6 +251,10 @@
     .khung { padding-left: 28px; padding-right: 28px; }
     .cua-hang { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 520px) {
+    .logo span { display: none; }
+    .nut-nho a { padding: 5px 9px; font-size: 14px; }
+  }
   @media (max-width: 959px) {
     .dau { flex-direction: column; min-height: 0; }
     .dau-luoi { order: 1; padding-bottom: 10px; }
@@ -244,15 +265,7 @@
     body { padding-bottom: 0; }
     .thanh { display: none; }
     .dau-luoi { flex-direction: row; align-items: center; gap: 40px; padding-top: 80px; }
-    .dau-chu {
-      flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      column-gap: 56px; align-items: center;
-    }
-    .dau-chu h1 { margin: 0; font-size: clamp(40px, 4.3vw, 64px); }
-    .dau-phai .nut { padding: 10px 14px; gap: 10px; }
-    .dau-phai .nut b { white-space: nowrap; font-size: clamp(17px, 1.5vw, 20px); }
-    .dau-phai p { margin-bottom: 20px; }
-    .dau-phai .cua-hang { max-width: none; }
+    .dau-chu { flex: 1 1 100%; padding-top: 6vh; }
     .dau .canh { height: 72%; }
     .san { flex: 0 0 40%; max-width: 460px; align-self: flex-end; margin: 0; padding-bottom: 8vh; }
     .dau-chu { align-self: flex-start; padding-top: 4vh; }
@@ -270,8 +283,9 @@
 <div class="tren">
   <div class="khung">
     <a class="logo" href="#"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
-    <nav>
-      <a class="tai" href="#tai-app">Tải app</a>
+    <nav class="nut-nho" aria-label="Tải app">
+      <a data-may="android" href="https://play.google.com/store/apps/details?id=com.tieumac.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7z"/><path fill="#fbbc04" d="M16.9 15.2l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2z"/><path fill="#ea4335" d="M17 15.1 13.6 11.8 3.6 21.8c.4.4 1 .4 1.7.1L17 15.1"/><path fill="#4285f4" d="M17 8.5 5.3 2.1c-.7-.4-1.3-.3-1.7.1l10 9.6z"/></svg><span><small>Tải trên</small>CH Play</span></a>
+      <a data-may="ios" href="https://apps.apple.com/vn/app/id6832192416"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><small>Tải về trên</small>App Store</span></a>
     </nav>
   </div>
 </div>
@@ -280,14 +294,8 @@
   <div class="canh" id="canh-dau" aria-hidden="true"></div>
   <div class="khung dau-luoi">
     <div class="dau-chu">
-      <h1><span>3.526 chữ Hán.</span><span>Mỗi chữ một <span class="do" style="white-space:nowrap">truyện tranh</span>.</span><span>Học miễn phí.</span></h1>
-      <div class="dau-phai">
-      <p>Học chữ Hán cùng Tiểu Mặc — đọc là hiểu, hiểu là nhớ. Từ bộ thủ tới HSK 9.</p>
-      <div class="hang-nut">
-        <div class="cua-hang" data-cua-hang></div>
-        <div class="chip"><span>Miễn phí toàn bộ</span><span>Không quảng cáo</span><span>Android &amp; iPhone</span></div>
-      </div>
-      </div>
+      <h1>Mỗi chữ Hán là<br>một <span class="do">truyện tranh</span>.</h1>
+      <p class="dong-nho">3.526 chữ <i>·</i> Miễn phí <i>·</i> Không quảng cáo</p>
     </div>
   </div>
 </header>
@@ -333,12 +341,6 @@
   <div style="margin-top:4px;font-size:12px">Dữ liệu nét chữ: <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data</a> (Arphic Public License)</div>
 </footer>
 
-<div class="thanh" id="thanh">
-  <img src="icon.png" alt="">
-  <div><b>Tiểu Mặc</b><small>Học chữ Hán · Miễn phí</small></div>
-  <a id="tai-ngay" href="#">Tải ngay</a>
-</div>
-
 <template id="mau-nut">
   <a class="nut" data-may="android" href="https://play.google.com/store/apps/details?id=com.tieumac.app">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7z"/><path fill="#fbbc04" d="M16.9 15.2l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2z"/><path fill="#ea4335" d="M17 15.1 13.6 11.8 3.6 21.8c.4.4 1 .4 1.7.1L17 15.1"/><path fill="#4285f4" d="M17 8.5 5.3 2.1c-.7-.4-1.3-.3-1.7.1l10 9.6z"/></svg>
@@ -367,10 +369,14 @@
     else if (android) { a.classList.add('chinh'); }
     o.appendChild(nut);
   });
-  var thanh = document.getElementById('thanh');
-  document.getElementById('tai-ngay').href = ios
-    ? 'https://apps.apple.com/vn/app/id6832192416'
-    : 'https://play.google.com/store/apps/details?id=com.tieumac.app';
+  // Nút nhỏ trên thanh: đúng loại máy lên trước và tô đậm.
+  var nho = document.querySelector('.nut-nho');
+  var nA = nho.querySelector('[data-may=android]'), nI = nho.querySelector('[data-may=ios]');
+  if (ios) { nI.classList.add('chinh'); nho.insertBefore(nI, nA); } else if (android) { nA.classList.add('chinh'); }
+  // Thanh trên có nền giấy + viền khi đã lướt xuống.
+  var tren = document.querySelector('.tren');
+  function nen() { tren.classList.toggle('noi', scrollY > 10); }
+  addEventListener('scroll', nen, { passive: true }); nen();
 
   // ---------- Cảnh đầu trang: nhúng SVG để tư thế Tiểu Mặc + chữ mờ chuyển động ----------
   fetch('anh/canh_dau.svg').then(function (r) { return r.text(); }).then(function (t) {
@@ -435,15 +441,6 @@
     vao.forEach(function (e) { io.observe(e); });
   } else vao.forEach(function (e) { e.classList.add('vao'); });
 
-  // ---------- Thanh tải cố định ----------
-  var dauNut = document.querySelector('[data-cua-hang]'), cuoi = document.querySelector('.cuoi'), doi = false;
-  function theoCuon() {
-    doi = false;
-    var r = dauNut.getBoundingClientRect(), c = cuoi.getBoundingClientRect();
-    thanh.classList.toggle('hien', r.bottom < 0 && c.top > innerHeight - 80);
-  }
-  addEventListener('scroll', function () { if (!doi) { doi = true; requestAnimationFrame(theoCuon); } }, { passive: true });
-  theoCuon();
 })();
 </script>
 </body>
