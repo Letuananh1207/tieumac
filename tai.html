@@ -225,9 +225,18 @@
   .bang::-webkit-scrollbar { display: none; }
   .bang figure {
     flex: 0 0 280px; margin: 0; scroll-snap-align: center; border: var(--vien); background: var(--the);
-    box-shadow: 6px 6px 0 var(--muc); transform: scale(.88); opacity: .7;
-    transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, box-shadow .45s;
+    box-shadow: 6px 6px 0 var(--muc); transform: scale(.8); opacity: .38; filter: saturate(.5);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, box-shadow .45s, filter .45s;
+    position: relative;
   }
+  .bang figure::before {
+    content: attr(data-so); position: absolute; top: -3px; left: -3px; z-index: 2;
+    background: var(--muc); color: #fff; font-weight: 800; font-size: 13px; padding: 2px 9px; letter-spacing: .04em;
+  }
+  .bang figure.dang::before { background: var(--do); }
+  .bang figure.dang { filter: none; }
+  .chu-thich { text-align: center; margin: 2px 0 14px; font-weight: 800; font-size: clamp(17px, 2vw, 21px); min-height: 1.6em; }
+  .chu-thich b { color: var(--do); margin-right: 8px; }
   .bang figure.dang { transform: scale(1); opacity: 1; box-shadow: 9px 9px 0 var(--do); }
   .bang.ngam, .bang.ngam figure { transition: none !important; scroll-snap-type: none; }
   .bang img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
@@ -348,6 +357,7 @@
       <figure><img src="anh/07_lo_trinh.webp" width="600" height="1067" loading="lazy" alt="Lộ trình từ bộ thủ đến HSK 9"></figure>
       <figure><img src="anh/08_qua.webp" width="600" height="1067" loading="lazy" alt="Điểm danh mỗi ngày, mặc đồ mới cho Tiểu Mặc"></figure>
     </div>
+    <p class="chu-thich" id="chu-thich" aria-live="polite"></p>
     <div class="dieu-khien">
       <button type="button" id="lui" aria-label="Ảnh trước">←</button>
       <div class="cham" id="cham"></div>
@@ -422,6 +432,10 @@
   // ---------- Băng ảnh tự chạy, vòng tròn ----------
   var bangO = document.getElementById('bang-o'), bang = document.getElementById('bang');
   var goc = Array.prototype.slice.call(bang.querySelectorAll('figure')), N = goc.length;
+  var TEN = ['Nhìn hình, hiểu nghĩa chữ', 'Mỗi chữ một truyện tranh', 'Sai đâu, hiểu ngay đó', 'Viết đúng thứ tự nét',
+    'Ôn đúng lúc sắp quên', 'Từ bộ thủ đến HSK 9', 'Điểm danh, mặc đồ mới cho Tiểu Mặc'];
+  goc.forEach(function (f, i) { f.setAttribute('data-so', (i + 1) + '/' + N); });
+  var chuThich = document.getElementById('chu-thich');
   // Nhân bản: [bản sao] [gốc] [bản sao] — luôn có ảnh ở cả hai bên.
   goc.forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); bang.appendChild(c); });
   goc.slice().reverse().forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); bang.insertBefore(c, bang.firstChild); });
@@ -444,6 +458,7 @@
     if (gan === dang) return;
     var cu = dang % N; dang = gan;
     the.forEach(function (f, i) { f.classList.toggle('dang', i === gan); });
+    if (gan % N !== cu) chuThich.innerHTML = '<b>' + (gan % N + 1) + '/' + N + '</b>' + TEN[gan % N];
     if (gan % N !== cu) cham.querySelectorAll('i').forEach(function (c, i) {
       c.classList.remove('on'); if (i === gan % N) { void c.offsetWidth; c.classList.add('on'); }
     });
