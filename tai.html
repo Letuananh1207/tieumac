@@ -239,19 +239,22 @@
     .dau-luoi { order: 1; padding-bottom: 10px; }
     .dau .canh { order: 2; position: relative; flex: none; height: min(100vw, 560px); margin-top: -30px; }
   }
-  @media (min-width: 760px) {
-    .hang-nut { display: flex; align-items: center; gap: 22px; }
-    .hang-nut .cua-hang { flex: 0 1 520px; }
-    .hang-nut .chip { flex-direction: column; align-items: flex-start; margin: 0; }
-  }
   /* ================= LAPTOP ================= */
   @media (min-width: 960px) {
     body { padding-bottom: 0; }
     .thanh { display: none; }
     .dau-luoi { flex-direction: row; align-items: center; gap: 40px; padding-top: 80px; }
-    .dau-chu { flex: 0 1 820px; }
+    .dau-chu {
+      flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 56px; align-items: center;
+    }
+    .dau-chu h1 { margin: 0; font-size: clamp(40px, 4.3vw, 64px); }
+    .dau-phai .nut { padding: 10px 14px; gap: 10px; }
+    .dau-phai .nut b { white-space: nowrap; font-size: clamp(17px, 1.5vw, 20px); }
+    .dau-phai p { margin-bottom: 20px; }
+    .dau-phai .cua-hang { max-width: none; }
+    .dau .canh { height: 72%; }
     .san { flex: 0 0 40%; max-width: 460px; align-self: flex-end; margin: 0; padding-bottom: 8vh; }
-    .dau .canh { height: 70%; }
     .dau-chu { align-self: flex-start; padding-top: 4vh; }
     .bang { padding-left: calc(50% - 150px); padding-right: calc(50% - 150px); }
     .bang figure { flex-basis: 300px; }
@@ -278,10 +281,12 @@
   <div class="khung dau-luoi">
     <div class="dau-chu">
       <h1><span>3.526 chữ Hán.</span><span>Mỗi chữ một <span class="do" style="white-space:nowrap">truyện tranh</span>.</span><span>Học miễn phí.</span></h1>
+      <div class="dau-phai">
       <p>Học chữ Hán cùng Tiểu Mặc — đọc là hiểu, hiểu là nhớ. Từ bộ thủ tới HSK 9.</p>
       <div class="hang-nut">
         <div class="cua-hang" data-cua-hang></div>
         <div class="chip"><span>Miễn phí toàn bộ</span><span>Không quảng cáo</span><span>Android &amp; iPhone</span></div>
+      </div>
       </div>
     </div>
   </div>
