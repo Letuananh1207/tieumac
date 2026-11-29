@@ -272,11 +272,12 @@
   }
   .quat img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
   @media (min-width: 900px) {
-    .luoi-dao { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .luoi-dao { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 90px; }
+    .luoi-dao .quat { padding-right: 50px; padding-left: 30px; }
     .luoi-dao .quat { order: -1; }
     .quat { overflow: visible; justify-content: center; padding: 40px 0 30px; }
     .quat figure {
-      --w: clamp(140px, 14vw, 200px); flex: 0 0 var(--w); margin-left: calc(var(--w) * -.5); position: relative; z-index: calc(5 - max(var(--k), -1 * var(--k)));
+      --w: clamp(130px, 11vw, 170px); flex: 0 0 var(--w); margin-left: calc(var(--w) * -.5); position: relative; z-index: calc(5 - max(var(--k), -1 * var(--k)));
       --quat: translateY(calc(max(var(--k), -1 * var(--k)) * 16px)) rotate(calc(var(--k) * 6deg));
     }
     .quat figure, .js .quat figure[data-vao].vao { transform: var(--quat); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, opacity .6s; }
