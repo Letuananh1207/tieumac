@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="preload" href="anh/chu_dong.json" as="fetch" crossorigin>
+<link rel="preload" href="anh/canh_dau.svg" as="fetch" crossorigin>
 <style>
   :root {
     --do: #b23a2b;
@@ -132,6 +132,30 @@
   @keyframes len { from { opacity: 0; transform: translateY(26px); } }
   @keyframes bat { from { opacity: 0; transform: translateY(40px) scale(.9); } }
 
+  /* Cảnh nhúng + Tiểu Mặc diễn dáng chữ */
+  .dau .canh svg { display: block; width: 100%; height: 100%; }
+  .vt-chu {
+    fill: #1d1a16; opacity: .14; font-weight: 800; font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    transform-box: fill-box; transform-origin: center; animation: vt-chu 12s ease-in-out infinite; animation-delay: calc(var(--i) * 2s);
+  }
+  .vt-oi { fill: var(--do); font-weight: 800; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
+    animation: vt-oi 12s ease-in-out infinite; animation-delay: calc(var(--i) * 2s); }
+  .vt image { transform-box: fill-box; transform-origin: 50% 100%; }
+  .vt-a:not(.vt-mot) { animation: vt-a .9s step-end infinite; }
+  .vt-b { animation: vt-b .9s step-end infinite; }
+  .vt-mot { animation: vt-tho 2.4s ease-in-out infinite; }
+  @keyframes vt-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes vt-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+  @keyframes vt-tho { 50% { transform: rotate(-3deg); } }
+  @keyframes vt-chu {
+    0%, 100% { opacity: .14; fill: #1d1a16; transform: none; }
+    3% { opacity: .85; fill: #b23a2b; transform: scale(1.18); }
+    6%, 13% { opacity: .7; fill: #b23a2b; transform: scale(1.05); }
+    17% { opacity: .14; fill: #1d1a16; transform: none; }
+  }
+  @keyframes vt-oi { 0%, 100% { opacity: 0; transform: scale(.4); } 3% { opacity: 1; transform: scale(1.3); } 6%, 12% { opacity: 1; transform: none; } 15% { opacity: 0; } }
+  .hang-nut .chip { margin-top: 14px; }
+
   /* ================= NÚT CỬA HÀNG ================= */
   .cua-hang { display: grid; gap: 12px; max-width: 520px; }
   .nut {
@@ -210,12 +234,22 @@
     .khung { padding-left: 28px; padding-right: 28px; }
     .cua-hang { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 959px) {
+    .dau { flex-direction: column; min-height: 0; }
+    .dau-luoi { order: 1; padding-bottom: 10px; }
+    .dau .canh { order: 2; position: relative; flex: none; height: min(100vw, 560px); margin-top: -30px; }
+  }
+  @media (min-width: 760px) {
+    .hang-nut { display: flex; align-items: center; gap: 22px; }
+    .hang-nut .cua-hang { flex: 0 1 520px; }
+    .hang-nut .chip { flex-direction: column; align-items: flex-start; margin: 0; }
+  }
   /* ================= LAPTOP ================= */
   @media (min-width: 960px) {
     body { padding-bottom: 0; }
     .thanh { display: none; }
     .dau-luoi { flex-direction: row; align-items: center; gap: 40px; padding-top: 80px; }
-    .dau-chu { flex: 1 1 54%; }
+    .dau-chu { flex: 0 1 820px; }
     .san { flex: 0 0 40%; max-width: 460px; align-self: flex-end; margin: 0; padding-bottom: 8vh; }
     .dau .canh { height: 70%; }
     .dau-chu { align-self: flex-start; padding-top: 4vh; }
@@ -240,27 +274,14 @@
 </div>
 
 <header class="dau">
-  <img class="canh" src="anh/canh_dau.svg" alt="" aria-hidden="true">
+  <div class="canh" id="canh-dau" aria-hidden="true"></div>
   <div class="khung dau-luoi">
     <div class="dau-chu">
       <h1><span>3.526 chữ Hán.</span><span>Mỗi chữ một <span class="do" style="white-space:nowrap">truyện tranh</span>.</span><span>Học miễn phí.</span></h1>
       <p>Học chữ Hán cùng Tiểu Mặc — đọc là hiểu, hiểu là nhớ. Từ bộ thủ tới HSK 9.</p>
-      <div class="cua-hang" data-cua-hang></div>
-      <div class="chip"><span>Miễn phí toàn bộ</span><span>Không quảng cáo</span><span>Android &amp; iPhone</span></div>
-    </div>
-    <div class="san" id="san" aria-label="Tiểu Mặc viết chữ Hán">
-      <div class="dau-tm">
-        <div class="bong" id="bong">Xem Tiểu Mặc viết chữ nè!</div>
-        <button type="button" class="tm-nut" id="tm-nut" aria-label="Chạm vào Tiểu Mặc">
-          <img class="tm" src="anh/tm.svg" width="230" height="296" alt="Tiểu Mặc">
-        </button>
-        <i class="dat" id="dat"></i>
-      </div>
-      <div class="cuon">
-        <div class="san-khau" id="san-khau">
-          <svg id="net" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(0 900) scale(1 -1)"><g class="vien-chu an" id="vien"></g><g id="viet"></g></g></svg>
-        </div>
-        <div class="nhan-chu" id="nhan-chu" aria-live="polite"></div>
+      <div class="hang-nut">
+        <div class="cua-hang" data-cua-hang></div>
+        <div class="chip"><span>Miễn phí toàn bộ</span><span>Không quảng cáo</span><span>Android &amp; iPhone</span></div>
       </div>
     </div>
   </div>
@@ -346,74 +367,11 @@
     ? 'https://apps.apple.com/vn/app/id6832192416'
     : 'https://play.google.com/store/apps/details?id=com.tieumac.app';
 
-  // ---------- Tiểu Mặc ----------
-  var bong = document.getElementById('bong'), tmNut = document.getElementById('tm-nut'), datEl = document.getElementById('dat');
-  function noi(t) { bong.classList.add('doi'); setTimeout(function () { bong.textContent = t; bong.classList.remove('doi'); }, 220); }
-  function nhay() { [tmNut, datEl].forEach(function (e) { e.classList.remove('nhay'); void e.offsetWidth; e.classList.add('nhay'); }); }
-  [tmNut, datEl].forEach(function (e) { e.addEventListener('animationend', function () { e.classList.remove('nhay'); }); });
-  var chamLoi = ['Hihi, nhột quá!', 'Học cùng Tiểu Mặc nha!', 'Chạm nữa đi!'], chamSo = 0;
-  tmNut.addEventListener('click', function () { nhay(); noi(chamLoi[chamSo++ % chamLoi.length]); });
-
-  // ---------- Tiểu Mặc viết chữ: mực bay ra, viết từng nét ----------
-  var NS = 'http://www.w3.org/2000/svg';
-  var net = document.getElementById('net'), vien = document.getElementById('vien'), viet = document.getElementById('viet');
-  var sanKhau = document.getElementById('san-khau'), nhanChu = document.getElementById('nhan-chu');
-  var san = document.getElementById('san'), tmAnh = document.querySelector('.tm');
-  function tao(ten, thuoc) { var e = document.createElementNS(NS, ten); for (var k in thuoc) e.setAttribute(k, thuoc[k]); return e; }
-  function mucBay(diem) {
-    if (dong) return;
-    var o = san.getBoundingClientRect(), t = tmAnh.getBoundingClientRect(), k = sanKhau.getBoundingClientRect();
-    var x0 = t.left + t.width * .62 - o.left, y0 = t.top + t.height * .6 - o.top;
-    var x1 = k.left + k.width * (.06 + .88 * diem[0] / 1024) - o.left;
-    var y1 = k.top + k.height * (.06 + .88 * (900 - diem[1]) / 1024) - o.top;
-    for (var j = 0; j < 3; j++) {
-      var g = document.createElement('i'); g.className = 'giot'; g.style.left = x0 + 'px'; g.style.top = y0 + 'px';
-      san.appendChild(g);
-      var dx = x1 - x0, dy = y1 - y0, cao = -46 - j * 16;
-      g.animate([
-        { transform: 'translate(0,0) scale(.5)', opacity: 1 },
-        { transform: 'translate(' + dx * .5 + 'px,' + (dy * .5 + cao) + 'px) scale(1)', opacity: 1, offset: .5 },
-        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.3)', opacity: .15 }
-      ], { duration: 380 + j * 60, easing: 'cubic-bezier(.3,.6,.4,1)', delay: j * 45 }).onfinish = (function (e) { return function () { e.remove(); }; })(g);
-    }
-  }
-  async function dien(c, k) {
-    vien.innerHTML = ''; viet.innerHTML = ''; nhanChu.classList.remove('hien');
-    net.classList.remove('xong', 'dap', 'an');
-    c.strokes.forEach(function (d) { vien.appendChild(tao('path', { d: d })); });
-    void vien.getBoundingClientRect(); vien.classList.remove('an');
-    noi(k === 0 ? 'Xem Tiểu Mặc viết chữ nè!' : 'Chữ tiếp theo nha!');
-    await cho(800);
-    for (var i = 0; i < c.strokes.length; i++) {
-      var id = 'kc' + k + '_' + i;
-      var cp = tao('clipPath', { id: id }); cp.appendChild(tao('path', { d: c.strokes[i] })); viet.appendChild(cp);
-      var m = c.medians[i], d = 'M' + m.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L');
-      var p = tao('path', { d: d, 'class': 'muc', 'clip-path': 'url(#' + id + ')' });
-      viet.appendChild(p);
-      var dai = p.getTotalLength() + 160, tg = dong ? 0 : Math.round(200 + dai * .42);
-      p.style.strokeDasharray = dai; p.style.strokeDashoffset = dai;
-      mucBay(m[0]);
-      await cho(300);
-      void p.getBoundingClientRect();
-      p.style.transition = 'stroke-dashoffset ' + tg + 'ms cubic-bezier(.5,0,.3,1)';
-      p.style.strokeDashoffset = 0;
-      await cho(tg + 40);
-    }
-    net.classList.add('xong', 'dap'); vien.classList.add('an');
-    setTimeout(function () { net.classList.remove('dap'); }, 260);
-    nhanChu.textContent = c.chu + ' ' + c.hv + ' · ' + c.nghia; nhanChu.classList.add('hien');
-    nhay(); noi('Chữ ' + c.chu + ' là "' + c.nghia + '" đó!');
-    await cho(2600);
-    net.classList.add('an'); nhanChu.classList.remove('hien');
-    await cho(450);
-  }
-  fetch('anh/chu_dong.json').then(function (r) { return r.json(); }).then(async function (ds) {
-    if (dong) { await dien(ds[0], 0); return; }
-    for (var k = 0; ; k = (k + 1) % ds.length) {
-      while (document.hidden) await new Promise(function (r) { setTimeout(r, 500); });
-      await dien(ds[k], k);
-    }
-  }).catch(function () { noi('Học chữ Hán cùng Tiểu Mặc nha!'); });
+  // ---------- Cảnh đầu trang: nhúng SVG để tư thế Tiểu Mặc + chữ mờ chuyển động ----------
+  fetch('anh/canh_dau.svg').then(function (r) { return r.text(); }).then(function (t) {
+    var o = document.getElementById('canh-dau'); o.innerHTML = t;
+    var sv = o.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); }
+  });
 
   // ---------- Băng ảnh tự chạy ----------
   var bangO = document.getElementById('bang-o'), bang = document.getElementById('bang');
