@@ -57,13 +57,17 @@
   /* ================= ĐẦU TRANG: cảnh tràn màn hình ================= */
   .dau { position: relative; min-height: 100vh; overflow: hidden; display: flex; }
   @supports (min-height: 100svh) { .dau { min-height: 100svh; } }
-  .dau .canh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-  .dau::before {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(247,240,229,.92) 0%, rgba(247,240,229,.75) 45%, rgba(247,240,229,0) 70%);
+  .dau { background: linear-gradient(180deg, #f7f1e6 0%, #e9f2f2 55%, #dcebf1 100%); }
+  .dau .canh {
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
   }
   .dau-luoi { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; padding-top: 92px; }
-  .dau-chu { animation: len .8s cubic-bezier(.2,.8,.2,1) both; }
+  .dau-chu { position: relative; z-index: 0; animation: len .8s cubic-bezier(.2,.8,.2,1) both; }
+  .dau-chu::before {
+    content: ""; position: absolute; inset: -60px -90px -70px -120px; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(247,241,230,.96) 0%, rgba(247,241,230,.9) 62%, rgba(247,241,230,0) 100%);
+  }
   h1 { font-size: clamp(32px, 8.4vw, 70px); line-height: 1.08; font-weight: 800; margin: 0 0 16px; letter-spacing: -.02em; }
   h1 > span { display: block; }
   h1 .do { color: var(--do); }
@@ -201,10 +205,6 @@
   .js [data-vao] { opacity: 0; transform: translateY(36px); transition: opacity .6s ease var(--tre, 0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--tre, 0s); }
   .js [data-vao].vao { opacity: 1; transform: none; }
 
-  @media (max-width: 959px) {
-    .dau { background: #f6efe3; }
-    .dau .canh { top: auto; height: 62%; }
-  }
   /* ================= MÁY TÍNH BẢNG ================= */
   @media (min-width: 640px) {
     .khung { padding-left: 28px; padding-right: 28px; }
@@ -215,9 +215,10 @@
     body { padding-bottom: 0; }
     .thanh { display: none; }
     .dau-luoi { flex-direction: row; align-items: center; gap: 40px; padding-top: 80px; }
-    .dau-chu { flex: 1 1 54%; padding-bottom: 14vh; }
+    .dau-chu { flex: 1 1 54%; }
     .san { flex: 0 0 40%; max-width: 460px; align-self: flex-end; margin: 0; padding-bottom: 8vh; }
-    .dau::before { background: linear-gradient(90deg, rgba(247,240,229,.94) 0%, rgba(247,240,229,.8) 42%, rgba(247,240,229,0) 62%); }
+    .dau .canh { height: 70%; }
+    .dau-chu { align-self: flex-start; padding-top: 4vh; }
     .bang { padding-left: calc(50% - 150px); padding-right: calc(50% - 150px); }
     .bang figure { flex-basis: 300px; }
   }
