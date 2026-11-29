@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tiểu Mặc — Học chữ Hán qua truyện tranh</title>
-<meta name="description" content="3.526 chữ Hán, mỗi chữ một truyện tranh. Học miễn phí cùng Tiểu Mặc, không quảng cáo. Có trên CH Play và App Store.">
+<meta name="description" content="Chữ Hán khó nhớ? Để Tiểu Mặc kể bạn nghe. Mỗi chữ là một câu chuyện nhỏ — hiểu rồi tự nhiên nhớ lâu. Hoàn toàn miễn phí, không quảng cáo.">
 <meta name="theme-color" content="#f6efe3">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tiểu Mặc — Học chữ Hán qua truyện tranh">
-<meta property="og:description" content="3.526 chữ Hán, mỗi chữ một truyện tranh. Học miễn phí, không quảng cáo.">
+<meta property="og:title" content="Chữ Hán khó nhớ? Để Tiểu Mặc kể bạn nghe.">
+<meta property="og:description" content="Mỗi chữ là một câu chuyện nhỏ — hiểu vì sao chữ trông như vậy, rồi tự nhiên nhớ lâu. Hoàn toàn miễn phí, không quảng cáo.">
 <meta property="og:image" content="https://letuananh1207.github.io/tieumac/anh/chia_se.jpg">
 <meta property="og:url" content="https://letuananh1207.github.io/tieumac/tai.html">
 <link rel="icon" href="icon.png">
@@ -59,8 +59,10 @@
   .dau-chu { text-align: center; margin: 0 auto; }
   .dau-chu h1 { font-size: clamp(34px, 7.6vw, 76px); margin: 0 0 12px; }
   .dau-chu h1 .do { display: inline; white-space: nowrap; }
+  .dau-chu h1 .nw { display: inline-block; white-space: nowrap; }
+  @media (max-width: 640px) { .dong-nho br { display: none; } .dau-chu .dong-nho { max-width: 32ch; } }
   .dau-chu .dong-nho { max-width: none; margin: 0 auto; }
-  .dong-nho { margin: 0; font-weight: 800; font-size: clamp(14px, 1.6vw, 18px); color: var(--nhat); letter-spacing: .02em; }
+  .dong-nho { margin: 0; font-weight: 400; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.55; color: var(--nhat); }
   .dong-nho i { font-style: normal; color: var(--do); margin: 0 6px; }
   .tren .khung { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .02em; line-height: 1.2; }
@@ -286,16 +288,16 @@
   <div class="canh" id="canh-dau" aria-hidden="true"></div>
   <div class="khung dau-luoi">
     <div class="dau-chu">
-      <h1>Mỗi chữ Hán là<br>một <span class="do">truyện tranh</span>.</h1>
-      <p class="dong-nho">3.526 chữ <i>·</i> Miễn phí <i>·</i> Không quảng cáo</p>
+      <h1><span class="nw">Chữ Hán khó nhớ?</span><br><span class="nw">Để <span class="do">Tiểu Mặc</span></span> <span class="nw">kể bạn nghe.</span></h1>
+      <p class="dong-nho">Mỗi chữ là một câu chuyện nhỏ — hiểu vì sao chữ trông như vậy, <br>rồi tự nhiên nhớ lâu.</p>
     </div>
   </div>
 </header>
 
 <section class="ben-trong">
   <div class="khung giua">
-    <h2 data-vao>Xem bên trong app</h2>
-    <p class="phu" data-vao style="--tre:.1s">Vuốt hoặc chờ ảnh tự chạy.</p>
+    <h2 data-vao>Học nhẹ nhàng như đọc truyện</h2>
+    <p class="phu" data-vao style="--tre:.1s">Mỗi ngày một chữ. Đọc truyện, tập viết, ôn đúng lúc sắp quên.</p>
   </div>
   <div class="bang-o" id="bang-o">
     <div class="bang" id="bang">
@@ -318,8 +320,8 @@
 <section class="cuoi" id="tai-app">
   <img class="canh" src="anh/canh_cuoi.svg" alt="" aria-hidden="true">
   <div class="khung">
-    <h2 data-vao>Hôm nay học chữ đầu tiên nhé?</h2>
-    <p class="phu" data-vao style="--tre:.1s">Miễn phí toàn bộ · Không quảng cáo · Android &amp; iPhone</p>
+    <h2 data-vao>Chữ đầu tiên đang đợi bạn.</h2>
+    <p class="phu" data-vao style="--tre:.1s">Hoàn toàn miễn phí, không quảng cáo.</p>
     <div class="cua-hang" data-cua-hang></div>
     <p class="meo">Bấm nút mà không mở được cửa hàng? Chạm ⋯ ở góc trên → “Mở bằng trình duyệt”.</p>
   </div>
@@ -329,7 +331,8 @@
 <footer>
   <a href="index.html">Chính sách quyền riêng tư</a>
   <a href="dieu-khoan.html">Điều khoản</a>
-  <div style="margin-top:6px">© Tiểu Mặc Studio</div>
+  <div style="margin-top:10px;font-weight:600;color:var(--muc)">Được làm bằng tất cả tâm huyết cho người Việt học chữ Hán.</div>
+  <div style="margin-top:4px">© Tiểu Mặc Studio</div>
   <div style="margin-top:4px;font-size:12px">Dữ liệu nét chữ: <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data</a> (Arphic Public License)</div>
 </footer>
 
