@@ -264,6 +264,28 @@
     .vui-chu { text-align: left; }
     .vui-chu .phu { margin-left: 0; }
   }
+  .ben-trong { clip-path: none; padding: 90px 0 70px; }
+  .quat { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 22px; scrollbar-width: none; }
+  .quat::-webkit-scrollbar { display: none; }
+  .quat figure {
+    flex: 0 0 62%; margin: 0; scroll-snap-align: center; border: var(--vien); background: var(--the); box-shadow: 6px 6px 0 var(--muc);
+  }
+  .quat img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  @media (min-width: 900px) {
+    .luoi-dao { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .luoi-dao .quat { order: -1; }
+    .quat { overflow: visible; justify-content: center; padding: 40px 0 30px; }
+    .quat figure {
+      --w: clamp(140px, 14vw, 200px); flex: 0 0 var(--w); margin-left: calc(var(--w) * -.5); position: relative; z-index: calc(5 - max(var(--k), -1 * var(--k)));
+      --quat: translateY(calc(max(var(--k), -1 * var(--k)) * 16px)) rotate(calc(var(--k) * 6deg));
+    }
+    .quat figure, .js .quat figure[data-vao].vao { transform: var(--quat); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, opacity .6s; }
+    .js .quat figure[data-vao] { transform: var(--quat) translateY(40px); }
+    .quat figure:first-child { margin-left: 0; }
+    .quat figure:hover, .js .quat figure[data-vao].vao:hover { transform: translateY(-18px) rotate(0) scale(1.08); z-index: 9; box-shadow: 9px 9px 0 var(--do); transition-delay: 0s; }
+    .js .quat figure[data-vao] { opacity: 0; }
+    .js .quat figure[data-vao].vao { opacity: 1; }
+  }
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
   .cuoi { position: relative; margin-top: 0; padding-bottom: 56px; overflow: hidden; background: #2E3A5C; color: #fff; }
   .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(230px, calc(100vw / 4.5)); object-fit: cover; object-position: 50% 100%; }
@@ -358,23 +380,18 @@
 </header>
 
 <section class="ben-trong" id="ben-trong">
-  <div class="khung giua">
-    <span class="nhan-muc" data-vao>Học ra sao?</span>
-    <h2 data-vao>Mỗi ngày, một trang truyện mới</h2>
-    <p class="phu" data-vao style="--tre:.1s">Đọc chuyện của một chữ, tự tay viết lại từng nét, rồi gặp lại nó đúng lúc bạn sắp quên — như lật lại trang truyện mình yêu thích.</p>
-  </div>
-  <div class="bang-o" id="bang-o">
-    <div class="bang" id="bang">
-      <figure><img src="anh/02_chu_la_tranh.webp" width="600" height="1067" alt="Nhìn hình, hiểu nghĩa chữ: 亻 người + 木 cây = 休 nghỉ ngơi"></figure>
-      <figure><img src="anh/03_truyen.webp" width="600" height="1067" loading="lazy" alt="Mỗi chữ một truyện tranh"></figure>
-      <figure><img src="anh/04_vi_sao.webp" width="600" height="1067" loading="lazy" alt="Sai đâu, hiểu ngay đó"></figure>
-      <figure><img src="anh/05_thu_tu_net.webp" width="600" height="1067" loading="lazy" alt="Viết đúng thứ tự nét"></figure>
-      <figure><img src="anh/06_on_tap.webp" width="600" height="1067" loading="lazy" alt="Ôn đúng lúc sắp quên"></figure>
+  <div class="khung vui-luoi luoi-dao">
+    <div class="vui-chu">
+      <span class="nhan-muc" data-vao>Học ra sao?</span>
+      <h2 data-vao>Mỗi ngày,<br>một trang truyện mới</h2>
+      <p class="phu" data-vao style="--tre:.1s">Đọc chuyện của một chữ, tự tay viết lại từng nét, rồi gặp lại nó đúng lúc bạn sắp quên — như lật lại trang truyện mình yêu thích.</p>
     </div>
-    <div class="dieu-khien">
-      <button type="button" id="lui" aria-label="Ảnh trước">←</button>
-      <div class="cham" id="cham"></div>
-      <button type="button" id="toi" aria-label="Ảnh sau">→</button>
+    <div class="quat">
+      <figure data-vao style="--k:-2;--tre:0.00s"><img src="anh/02_chu_la_tranh.webp" width="600" height="1067" alt="Nhìn hình, hiểu nghĩa chữ: 亻 người + 木 cây = 休 nghỉ ngơi"></figure>
+      <figure data-vao style="--k:-1;--tre:0.08s"><img src="anh/03_truyen.webp" width="600" height="1067" alt="Mỗi chữ một truyện tranh" loading="lazy"></figure>
+      <figure data-vao style="--k:0;--tre:0.16s"><img src="anh/04_vi_sao.webp" width="600" height="1067" alt="Sai đâu, hiểu ngay đó" loading="lazy"></figure>
+      <figure data-vao style="--k:1;--tre:0.24s"><img src="anh/05_thu_tu_net.webp" width="600" height="1067" alt="Viết đúng thứ tự nét" loading="lazy"></figure>
+      <figure data-vao style="--k:2;--tre:0.32s"><img src="anh/06_on_tap.webp" width="600" height="1067" alt="Ôn đúng lúc sắp quên" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -455,72 +472,6 @@
     var o = document.getElementById('canh-dau'); o.innerHTML = t;
     var sv = o.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); }
   });
-
-  // ---------- Băng ảnh tự chạy, vòng tròn ----------
-  var bangO = document.getElementById('bang-o'), bang = document.getElementById('bang');
-  var goc = Array.prototype.slice.call(bang.querySelectorAll('figure')), N = goc.length;
-  // Nhân bản: [bản sao] [gốc] [bản sao] — luôn có ảnh ở cả hai bên.
-  goc.forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); bang.appendChild(c); });
-  goc.slice().reverse().forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); bang.insertBefore(c, bang.firstChild); });
-  var the = bang.querySelectorAll('figure'), cham = document.getElementById('cham'), dang = -1;
-  var TG = 3200, hen = null, dungDen = 0, thay = false, ngung = null;
-  cham.style.setProperty('--tg', TG + 'ms');
-  for (var k = 0; k < N; k++) (function (k) {
-    var c = document.createElement('i'); c.setAttribute('aria-label', 'Ảnh ' + (k + 1));
-    c.addEventListener('click', function () { tam(); toi(dang - (dang % N) + k); });
-    cham.appendChild(c);
-  })(k);
-  function viTri(i) { var f = the[i]; return f.offsetLeft - (bang.clientWidth - f.offsetWidth) / 2; }
-  function toi(i) {
-    i = Math.max(0, Math.min(the.length - 1, i));
-    bang.scrollTo({ left: viTri(i), behavior: dong ? 'auto' : 'smooth' });
-  }
-  function danhDau() {
-    var giua = bang.scrollLeft + bang.clientWidth / 2, gan = 0, d = 1e9;
-    the.forEach(function (f, i) { var x = Math.abs(f.offsetLeft + f.offsetWidth / 2 - giua); if (x < d) { d = x; gan = i; } });
-    if (gan === dang) return;
-    var cu = dang % N; dang = gan;
-    the.forEach(function (f, i) { f.classList.toggle('dang', i === gan); });
-    if (gan % N !== cu) cham.querySelectorAll('i').forEach(function (c, i) {
-      c.classList.remove('on'); if (i === gan % N) { void c.offsetWidth; c.classList.add('on'); }
-    });
-  }
-  // Dừng lướt ở vùng bản sao → nhảy ngầm về ảnh gốc tương ứng (không thấy chuyển động).
-  function veGoc() {
-    if (dang >= N && dang < 2 * N) return;
-    var dich = (dang % N) + N;
-    bang.classList.add('ngam');
-    bang.scrollLeft += viTri(dich) - viTri(dang);
-    danhDau();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { bang.classList.remove('ngam'); }); });
-  }
-  function chay() {
-    clearInterval(hen); if (dong) return;
-    hen = setInterval(function () { if (thay && Date.now() > dungDen && !document.hidden) toi(dang + 1); }, TG);
-  }
-  function tam() {
-    dungDen = Date.now() + 6000; bangO.classList.add('dung');
-    setTimeout(function () { if (Date.now() >= dungDen) bangO.classList.remove('dung'); }, 6100);
-    chay();
-  }
-  bang.addEventListener('scroll', function () {
-    requestAnimationFrame(danhDau);
-    clearTimeout(ngung); ngung = setTimeout(veGoc, 160);
-  }, { passive: true });
-  ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { bang.addEventListener(ev, tam, { passive: true }); });
-  if (matchMedia('(hover: hover)').matches) {
-    bangO.addEventListener('mouseenter', function () { dungDen = Infinity; bangO.classList.add('dung'); });
-    bangO.addEventListener('mouseleave', function () { dungDen = 0; bangO.classList.remove('dung'); chay(); });
-  }
-  document.getElementById('lui').onclick = function () { tam(); toi(dang - 1); };
-  document.getElementById('toi').onclick = function () { tam(); toi(dang + 1); };
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (ds) { thay = ds[0].isIntersecting; }, { threshold: .35 }).observe(bangO);
-  } else thay = true;
-  // Ban đầu: ảnh 1 (bản gốc) nằm giữa, hai bên đều có ảnh.
-  function batDau() { bang.classList.add('ngam'); bang.scrollLeft = viTri(N); danhDau(); requestAnimationFrame(function () { bang.classList.remove('ngam'); }); }
-  batDau(); addEventListener('load', batDau); addEventListener('resize', function () { bang.scrollLeft = viTri(dang < 0 ? N : dang); });
-  chay();
 
   // ---------- Hiện dần khi lướt; thẻ lật tự mở ----------
   var vao = document.querySelectorAll('[data-vao]');
