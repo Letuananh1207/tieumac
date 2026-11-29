@@ -45,6 +45,19 @@
   /* ================= THANH TRÊN ================= */
   .tren { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: 12px 0; transition: background .25s, box-shadow .25s, padding .25s; }
   .tren.noi { background: rgba(247,244,238,.96); box-shadow: 0 3px 0 var(--muc); padding: 8px 0; }
+  .dieu-huong { display: flex; align-items: center; gap: clamp(4px, 1.6vw, 18px); font-weight: 700; font-size: 15px; }
+  .dieu-huong a { position: relative; text-decoration: none; padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; color: var(--nhat); transition: color .2s; }
+  .dieu-huong a:not(.tai)::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 3px; background: var(--do); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .dieu-huong a:hover, .dieu-huong a.on { color: var(--muc); }
+  .dieu-huong a.on::after, .dieu-huong a:not(.tai):hover::after { transform: scaleX(1); }
+  .dieu-huong .tai { background: var(--muc); color: #fff; padding: 8px 14px; border: var(--vien); box-shadow: 3px 3px 0 var(--do); margin-left: 4px; }
+  .dieu-huong .tai:hover, .dieu-huong .tai.on { color: #fff; background: var(--do); box-shadow: 3px 3px 0 var(--muc); }
+  #dau, #ben-trong, #tai-app { scroll-margin-top: 64px; }
+  @media (max-width: 560px) {
+    .logo span { display: none; }
+    .dieu-huong { font-size: 13px; gap: 2px; }
+    .dieu-huong .tai { padding: 6px 10px; }
+  }
   .nut-nho { display: flex; gap: 8px; }
   .nut-nho a {
     display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 11px; text-decoration: none;
@@ -219,14 +232,20 @@
   @keyframes chay { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
-  .cuoi { position: relative; margin-top: 0; padding-bottom: clamp(300px, 46vw, 520px); overflow: hidden; background: #f7ece6; }
-  .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(320px, 50vw, 560px); object-fit: cover; object-position: 50% 100%; }
-  .cuoi .khung { position: relative; z-index: 2; text-align: center; padding-top: 56px; }
-  .cuoi .cua-hang { margin: 0 auto; }
-  .cuoi .tm-cuoi { position: absolute; z-index: 2; bottom: 3%; left: 50%; width: clamp(120px, 18vw, 170px); transform: translateX(-50%); }
+  .cuoi { position: relative; margin-top: 0; padding-bottom: clamp(150px, 17vw, 230px); overflow: hidden; background: #f7ece6; }
+  .cuoi .canh {
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(170px, 19vw, 260px); object-fit: cover; object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%); mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+  }
+  .cuoi .khung { position: relative; z-index: 2; text-align: center; padding-top: 44px; }
+  .cuoi h2 { font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 6px; }
+  .cuoi .phu { margin-bottom: 20px; }
+  .cuoi .cua-hang { margin: 0 auto; max-width: 460px; }
+  .cuoi .nut { min-height: 54px; padding: 8px 14px; }
+  .cuoi .nut b { font-size: 18px; }
+  .cuoi .tm-cuoi { position: absolute; z-index: 2; bottom: 6px; left: 50%; width: clamp(70px, 8vw, 96px); transform: translateX(-50%); }
   .cuoi .tm-cuoi img { width: 100%; animation: vay 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
-  @keyframes vay { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-6px); } }
-  .meo { font-size: 13px; color: var(--nhat); margin-top: 16px; }
+  .meo { font-size: 12px; color: var(--nhat); margin: 10px 0 0; }
 
   footer { text-align: center; font-size: 14px; color: var(--nhat); padding: 26px 20px 12px; }
   footer a { margin: 0 8px; color: var(--nhat); }
@@ -280,11 +299,16 @@
 
 <div class="tren">
   <div class="khung">
-    <a class="logo" href="#"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
+    <a class="logo" href="#dau"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
+    <nav class="dieu-huong" aria-label="Các phần của trang">
+      <a href="#dau" data-muc="dau">Câu chuyện</a>
+      <a href="#ben-trong" data-muc="ben-trong">Bên trong app</a>
+      <a class="tai" href="#tai-app" data-muc="tai-app">Tải app</a>
+    </nav>
   </div>
 </div>
 
-<header class="dau">
+<header class="dau" id="dau">
   <div class="canh" id="canh-dau" aria-hidden="true"></div>
   <div class="khung dau-luoi">
     <div class="dau-chu">
@@ -294,7 +318,7 @@
   </div>
 </header>
 
-<section class="ben-trong">
+<section class="ben-trong" id="ben-trong">
   <div class="khung giua">
     <h2 data-vao>Học nhẹ nhàng như đọc truyện</h2>
     <p class="phu" data-vao style="--tre:.1s">Mỗi ngày một chữ. Đọc truyện, tập viết, ôn đúng lúc sắp quên.</p>
@@ -368,6 +392,17 @@
   var tren = document.querySelector('.tren');
   function nen() { tren.classList.toggle('noi', scrollY > 10); }
   addEventListener('scroll', nen, { passive: true }); nen();
+  // Đánh dấu mục của phần đang xem.
+  var muc = document.querySelectorAll('.dieu-huong a');
+  function danhMuc() {
+    var giua = innerHeight * .4, dang = 'dau';
+    ['dau', 'ben-trong', 'tai-app'].forEach(function (id) {
+      var e = document.getElementById(id); if (e && e.getBoundingClientRect().top <= giua) dang = id;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) dang = 'tai-app';
+    muc.forEach(function (a) { a.classList.toggle('on', a.dataset.muc === dang); });
+  }
+  addEventListener('scroll', function () { requestAnimationFrame(danhMuc); }, { passive: true }); danhMuc();
 
   // ---------- Cảnh đầu trang: nhúng SVG để tư thế Tiểu Mặc + chữ mờ chuyển động ----------
   fetch('anh/canh_dau.svg').then(function (r) { return r.text(); }).then(function (t) {
