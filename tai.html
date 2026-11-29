@@ -46,17 +46,26 @@
   .tren { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: 12px 0; transition: background .25s, box-shadow .25s, padding .25s; }
   .tren.noi { background: rgba(247,244,238,.96); box-shadow: 0 3px 0 var(--muc); padding: 8px 0; }
   .dieu-huong { display: flex; align-items: center; gap: clamp(4px, 1.6vw, 18px); font-weight: 700; font-size: 15px; }
-  .dieu-huong a { position: relative; text-decoration: none; padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; color: var(--nhat); transition: color .2s; }
+  .dieu-huong a { white-space: nowrap; position: relative; text-decoration: none; padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; color: var(--nhat); transition: color .2s; }
   .dieu-huong a:not(.tai)::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 3px; background: var(--do); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
   .dieu-huong a:hover, .dieu-huong a.on { color: var(--muc); }
   .dieu-huong a.on::after, .dieu-huong a:not(.tai):hover::after { transform: scaleX(1); }
   .dieu-huong .tai { background: var(--muc); color: #fff; padding: 8px 14px; border: var(--vien); box-shadow: 3px 3px 0 var(--do); margin-left: 4px; }
   .dieu-huong .tai:hover, .dieu-huong .tai.on { color: #fff; background: var(--do); box-shadow: 3px 3px 0 var(--muc); }
-  #dau, #ben-trong, #tai-app { scroll-margin-top: 64px; }
+  #dau, #ben-trong, #vui, #tai-app { scroll-margin-top: 64px; }
   @media (max-width: 560px) {
     .logo span { display: none; }
-    .dieu-huong { font-size: 13px; gap: 2px; }
-    .dieu-huong .tai { padding: 6px 10px; }
+    .tren .dieu-huong { font-size: 13px; gap: 0; }
+    .tren .dieu-huong a { padding: 8px 5px; }
+    .tren .dieu-huong .tai { padding: 6px 9px; margin-left: 2px; }
+  }
+  @media (max-width: 420px) {
+    .tren .khung { padding-left: 12px; padding-right: 12px; gap: 6px; }
+    .logo img { width: 34px; height: 34px; }
+    .tren .dieu-huong { font-size: 12px; }
+    .tren .dieu-huong a { padding: 8px 4px; }
+    .tren .dieu-huong a:not(.tai)::after { left: 4px; right: 4px; }
+    .tren .dieu-huong .tai { padding: 6px 8px; box-shadow: 2px 2px 0 var(--do); }
   }
   .nut-nho { display: flex; gap: 8px; }
   .nut-nho a {
@@ -241,6 +250,20 @@
   .bang-o.dung .cham i.on::after { animation: none; }
   @keyframes chay { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+  .nhan-muc { display: inline-block; background: var(--muc); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; margin-bottom: 12px; }
+  .vui { padding: 90px 0 100px; }
+  .vui-luoi { display: grid; gap: 34px; align-items: center; }
+  .vui-chu { text-align: center; }
+  .vui-chu .phu { margin-bottom: 0; }
+  .vui-anh { display: flex; justify-content: center; gap: clamp(14px, 3vw, 30px); }
+  .vui-anh figure { margin: 0; flex: 0 1 270px; border: var(--vien); background: var(--the); box-shadow: 7px 7px 0 var(--muc); }
+  .vui-anh figure:nth-child(2) { margin-top: 40px; box-shadow: 7px 7px 0 var(--do); }
+  .vui-anh img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  @media (min-width: 900px) {
+    .vui-luoi { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 60px; }
+    .vui-chu { text-align: left; }
+    .vui-chu .phu { margin-left: 0; }
+  }
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
   .cuoi { position: relative; margin-top: 0; padding-bottom: 56px; overflow: hidden; background: #2E3A5C; color: #fff; }
   .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(230px, calc(100vw / 4.5)); object-fit: cover; object-position: 50% 100%; }
@@ -314,6 +337,7 @@
     <a class="logo" href="#dau"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
     <nav class="dieu-huong" aria-label="Các phần của trang">
       <a href="#ben-trong" data-muc="ben-trong">Học ra sao?</a>
+      <a href="#vui" data-muc="vui">Vui thế nào?</a>
       <a class="tai" href="#tai-app" data-muc="tai-app">Tải miễn phí</a>
     </nav>
   </div>
@@ -335,6 +359,7 @@
 
 <section class="ben-trong" id="ben-trong">
   <div class="khung giua">
+    <span class="nhan-muc" data-vao>Học ra sao?</span>
     <h2 data-vao>Mỗi ngày, một trang truyện mới</h2>
     <p class="phu" data-vao style="--tre:.1s">Đọc chuyện của một chữ, tự tay viết lại từng nét, rồi gặp lại nó đúng lúc bạn sắp quên — như lật lại trang truyện mình yêu thích.</p>
   </div>
@@ -345,13 +370,25 @@
       <figure><img src="anh/04_vi_sao.webp" width="600" height="1067" loading="lazy" alt="Sai đâu, hiểu ngay đó"></figure>
       <figure><img src="anh/05_thu_tu_net.webp" width="600" height="1067" loading="lazy" alt="Viết đúng thứ tự nét"></figure>
       <figure><img src="anh/06_on_tap.webp" width="600" height="1067" loading="lazy" alt="Ôn đúng lúc sắp quên"></figure>
-      <figure><img src="anh/07_lo_trinh.webp" width="600" height="1067" loading="lazy" alt="Lộ trình từ bộ thủ đến HSK 9"></figure>
-      <figure><img src="anh/08_qua.webp" width="600" height="1067" loading="lazy" alt="Điểm danh mỗi ngày, mặc đồ mới cho Tiểu Mặc"></figure>
     </div>
     <div class="dieu-khien">
       <button type="button" id="lui" aria-label="Ảnh trước">←</button>
       <div class="cham" id="cham"></div>
       <button type="button" id="toi" aria-label="Ảnh sau">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="vui" id="vui">
+  <div class="khung vui-luoi">
+    <div class="vui-chu">
+      <span class="nhan-muc" data-vao>Vui thế nào?</span>
+      <h2 data-vao>Học mà như <span style="white-space:nowrap">đi chơi</span></h2>
+      <p class="phu" data-vao style="--tre:.1s">Đi cùng Tiểu Mặc qua sáu vùng đất, từ bộ thủ tới HSK 9. Mỗi ngày điểm danh lại có quà nhỏ — một món phụ kiện, một con dấu mới — như ngày bé sưu tầm hình dán.</p>
+    </div>
+    <div class="vui-anh">
+      <figure data-vao><img src="anh/07_lo_trinh.webp" width="600" height="1067" loading="lazy" alt="Lộ trình sáu vùng đất từ bộ thủ đến HSK 9"></figure>
+      <figure data-vao style="--tre:.12s"><img src="anh/08_qua.webp" width="600" height="1067" loading="lazy" alt="Điểm danh mỗi ngày, mặc đồ mới cho Tiểu Mặc"></figure>
     </div>
   </div>
 </section>
@@ -405,7 +442,7 @@
   var muc = document.querySelectorAll('.dieu-huong a');
   function danhMuc() {
     var giua = innerHeight * .4, dang = '';
-    ['ben-trong', 'tai-app'].forEach(function (id) {
+    ['ben-trong', 'vui', 'tai-app'].forEach(function (id) {
       var e = document.getElementById(id); if (e && e.getBoundingClientRect().top <= giua) dang = id;
     });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) dang = 'tai-app';
