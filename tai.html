@@ -39,7 +39,7 @@
   .khung { max-width: var(--rong); margin: 0 auto; padding: 0 20px; }
   h2 { font-size: clamp(30px, 6.4vw, 52px); line-height: 1.12; font-weight: 800; margin: 0 0 12px; letter-spacing: -.01em; }
   h2 em { font-style: normal; color: var(--do); }
-  .phu { color: var(--nhat); margin: 0 auto 34px; max-width: 40ch; font-size: clamp(16px, 2vw, 19px); }
+  .phu { color: var(--nhat); margin: 0 auto 34px; max-width: 46ch; font-size: clamp(16px, 1.9vw, 19px); line-height: 1.6; }
   .giua { text-align: center; }
 
   /* ================= THANH TRÊN ================= */
@@ -77,6 +77,15 @@
   .dau-chu .dong-nho { max-width: 52ch; margin: 0 auto; }
   .dong-nho { margin: 0; font-weight: 400; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.55; color: var(--nhat); }
   .dong-nho i { font-style: normal; color: var(--do); margin: 0 6px; }
+  .loi-dan {
+    position: relative; display: inline-block; text-align: left; max-width: 640px; margin: 4px auto 0;
+    background: var(--the); border: var(--vien); box-shadow: 5px 5px 0 var(--muc); padding: 14px 20px 14px 22px;
+    font-size: clamp(15px, 1.6vw, 18px); line-height: 1.6; color: var(--muc);
+  }
+  .loi-dan::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--do); }
+  .dau-chu .loi-dan p { margin: 0; max-width: none; font-size: inherit; color: var(--muc); }
+  .dau-chu .loi-dan p + p { margin-top: 2px; }
+  .loi-dan p:first-child { font-weight: 700; }
   .tren .khung { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .02em; line-height: 1.2; }
   .logo img { width: 40px; height: 40px; border: var(--vien); }
@@ -314,15 +323,19 @@
   <div class="khung dau-luoi">
     <div class="dau-chu">
       <h1><span class="nw">Còn nhớ cảm giác ngày bé,</span> <span class="nw">ôm cuốn <span class="do">truyện tranh</span></span> <span class="nw">không muốn rời tay?</span></h1>
-      <p class="dong-nho">Học chữ Hán cũng có thể như thế. Mỗi chữ là một trang truyện, mỗi trang truyện là một điều bất ngờ. Bạn sẽ thấy mình mong tới ngày mai để mở chữ tiếp theo.</p>
+      <div class="loi-dan">
+        <p>Học chữ Hán cũng có thể như thế.</p>
+        <p>Mỗi chữ là một trang truyện, mỗi trang truyện là một điều bất ngờ.</p>
+        <p>Bạn sẽ thấy mình mong tới ngày mai để mở chữ tiếp theo.</p>
+      </div>
     </div>
   </div>
 </header>
 
 <section class="ben-trong" id="ben-trong">
   <div class="khung giua">
-    <h2 data-vao>Học nhẹ nhàng như đọc truyện</h2>
-    <p class="phu" data-vao style="--tre:.1s">Mỗi ngày một chữ. Đọc truyện, tập viết, ôn đúng lúc sắp quên.</p>
+    <h2 data-vao>Mỗi ngày, một trang truyện mới</h2>
+    <p class="phu" data-vao style="--tre:.1s">Đọc chuyện của một chữ, tự tay viết lại từng nét, rồi gặp lại nó đúng lúc bạn sắp quên — như lật lại trang truyện mình yêu thích.</p>
   </div>
   <div class="bang-o" id="bang-o">
     <div class="bang" id="bang">
@@ -344,10 +357,10 @@
 
 <section class="cuoi" id="tai-app">
   <div class="khung">
-    <h2 data-vao>Chữ đầu tiên đang đợi bạn.</h2>
-    <p class="phu" data-vao style="--tre:.1s">Hoàn toàn miễn phí, không quảng cáo.</p>
+    <h2 data-vao>Trang truyện đầu tiên đang chờ bạn mở.</h2>
+    <p class="phu" data-vao style="--tre:.1s">Hoàn toàn miễn phí, không quảng cáo. Chỉ có bạn, Tiểu Mặc và những câu chuyện chữ.</p>
     <div class="cua-hang" data-cua-hang></div>
-    <p class="meo">Bấm nút mà không mở được cửa hàng? Chạm ⋯ ở góc trên → “Mở bằng trình duyệt”.</p>
+    <p class="meo">Nếu nút chưa mở được cửa hàng, bạn chạm ⋯ ở góc trên rồi chọn “Mở bằng trình duyệt” nhé.</p>
   </div>
 </section>
 
