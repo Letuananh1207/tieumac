@@ -232,13 +232,13 @@
   @keyframes chay { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
-  .cuoi { position: relative; margin-top: 0; padding-bottom: clamp(150px, 17vw, 230px); overflow: hidden; background: #f7ece6; }
-  .cuoi .canh {
-    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(170px, 19vw, 260px); object-fit: cover; object-position: 50% 100%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%); mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
-  }
+  .cuoi { position: relative; margin-top: 0; padding-bottom: max(230px, calc(100vw / 4.5)); overflow: hidden; background: #2E3A5C; color: #fff; }
+  .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(230px, calc(100vw / 4.5)); object-fit: cover; object-position: 50% 100%; }
   .cuoi .khung { position: relative; z-index: 2; text-align: center; padding-top: 44px; }
-  .cuoi h2 { font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 6px; }
+  .cuoi h2 { font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 6px; color: #fff; }
+  .cuoi .phu { color: rgba(255,255,255,.78); }
+  .cuoi .meo { color: rgba(255,255,255,.62); }
+  .cuoi .nut { border-color: #fff; box-shadow: 5px 5px 0 var(--do); }
   .cuoi .phu { margin-bottom: 20px; }
   .cuoi .cua-hang { margin: 0 auto; max-width: 460px; }
   .cuoi .nut { min-height: 54px; padding: 8px 14px; }
@@ -301,9 +301,8 @@
   <div class="khung">
     <a class="logo" href="#dau"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
     <nav class="dieu-huong" aria-label="Các phần của trang">
-      <a href="#dau" data-muc="dau">Câu chuyện</a>
-      <a href="#ben-trong" data-muc="ben-trong">Bên trong app</a>
-      <a class="tai" href="#tai-app" data-muc="tai-app">Tải app</a>
+      <a href="#ben-trong" data-muc="ben-trong">Học ra sao?</a>
+      <a class="tai" href="#tai-app" data-muc="tai-app">Tải miễn phí</a>
     </nav>
   </div>
 </div>
@@ -395,8 +394,8 @@
   // Đánh dấu mục của phần đang xem.
   var muc = document.querySelectorAll('.dieu-huong a');
   function danhMuc() {
-    var giua = innerHeight * .4, dang = 'dau';
-    ['dau', 'ben-trong', 'tai-app'].forEach(function (id) {
+    var giua = innerHeight * .4, dang = '';
+    ['ben-trong', 'tai-app'].forEach(function (id) {
       var e = document.getElementById(id); if (e && e.getBoundingClientRect().top <= giua) dang = id;
     });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) dang = 'tai-app';
