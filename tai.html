@@ -360,7 +360,7 @@
     <nav class="dieu-huong" aria-label="Các phần của trang">
       <a href="#ben-trong" data-muc="ben-trong">Học ra sao?</a>
       <a href="#vui" data-muc="vui">Vui thế nào?</a>
-      <a class="tai" href="#tai-app" data-muc="tai-app">Tải miễn phí</a>
+      <a class="tai" href="#tai-app" data-muc="tai-app">Bắt đầu học</a>
     </nav>
   </div>
 </div>
@@ -415,7 +415,7 @@
     <h2 data-vao>Trang truyện đầu tiên đang chờ bạn mở.</h2>
     <p class="phu" data-vao style="--tre:.1s">Hoàn toàn miễn phí, không quảng cáo. Chỉ có bạn, Tiểu Mặc và những câu chuyện chữ.</p>
     <div class="cua-hang" data-cua-hang></div>
-    <p class="meo">Nếu nút chưa mở được cửa hàng, bạn chạm ⋯ ở góc trên rồi chọn “Mở bằng trình duyệt” nhé.</p>
+    <p class="meo" id="meo" hidden>Nếu nút chưa mở được cửa hàng, bạn chạm ⋯ ở góc trên rồi chọn “Mở bằng trình duyệt” nhé.</p>
   </div>
 </section>
 
@@ -440,6 +440,8 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
   var dong = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Câu mẹo chỉ hiện khi trang mở trong trình duyệt nhúng của TikTok / Facebook / Instagram / Zalo / Messenger.
+  if (/musical_ly|BytedanceWebview|TikTok|FBAN|FBAV|FB_IAB|Instagram|Zalo|Messenger|Line\//i.test(ua)) document.getElementById('meo').hidden = false;
   var cho = function (ms) { return new Promise(function (r) { setTimeout(r, dong ? 0 : ms); }); };
 
   // ---------- Nút cửa hàng ----------
