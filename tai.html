@@ -146,49 +146,8 @@
   .chip { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
   .chip span { border: 2px solid var(--muc); background: var(--the); padding: 2px 9px; font-weight: 800; font-size: 13px; }
 
-  /* ================= KHỐI ĐỎ: bạn đã biết chữ Hán ================= */
-  .khoi-do {
-    position: relative; background: var(--do); color: #fff; padding: 120px 0 130px; margin-top: 0; z-index: 3;
-    clip-path: polygon(0 60px, 100% 0, 100% calc(100% - 60px), 0 100%);
-  }
-  .khoi-do h2 { color: #fff; }
-  .khoi-do .phu { color: rgba(255,255,255,.88); }
-  .the-lat { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2.4vw, 28px); max-width: 860px; margin: 0 auto; perspective: 900px; }
-  .lat { position: relative; aspect-ratio: 3 / 4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .lat > div {
-    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    background: var(--the); color: var(--muc); border: var(--vien); box-shadow: 6px 6px 0 var(--muc);
-    backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.3,1.3,.5,1);
-  }
-  .lat .sau { transform: rotateY(180deg); }
-  .lat.mo .truoc { transform: rotateY(-180deg); }
-  .lat.mo .sau { transform: rotateY(0); }
-  .lat .tu { font-size: clamp(18px, 3.6vw, 32px); font-weight: 800; line-height: 1.15; text-align: center; padding: 0 6px; }
-  .lat .tu b { color: var(--do); }
-  .lat .goi { font-size: clamp(11px, 1.6vw, 14px); color: var(--nhat); font-weight: 600; }
-  .lat .han { font-size: clamp(54px, 11vw, 110px); line-height: 1; font-weight: 800; color: var(--do); font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
-  .lat .am { font-size: clamp(12px, 2vw, 17px); font-weight: 800; text-align: center; }
-
-  /* ================= VÌ SAO NHỚ LÂU: lưới tính năng ================= */
-  .phuong-phap { padding: 96px 0 40px; }
-  .luoi { display: grid; grid-template-columns: 1fr; gap: 54px 40px; }
-  .tinh-nang { text-align: center; }
-  .tinh-nang .hinh {
-    width: 170px; height: 170px; margin: 0 auto 18px; border-radius: 50%; background: var(--ngoc); border: var(--vien);
-    display: grid; place-items: center; position: relative; box-shadow: 6px 6px 0 var(--muc); transition: transform .3s cubic-bezier(.34,1.56,.64,1);
-  }
-  .tinh-nang:hover .hinh { transform: translateY(-6px) rotate(-3deg); }
-  .tinh-nang .hinh img { width: 74%; height: auto; }
-  .tinh-nang:nth-child(2) .hinh, .tinh-nang:nth-child(6) .hinh { background: #f3dcd5; }
-  .tinh-nang:nth-child(3) .hinh { background: #e4dff0; }
-  .tinh-nang:nth-child(4) .hinh { background: #f4e7c9; }
-  .tinh-nang:nth-child(5) .hinh { background: #d7e8ee; }
-  .tinh-nang h3 { font-size: 23px; margin: 0 0 6px; line-height: 1.25; }
-  .tinh-nang p { margin: 0 auto; color: var(--nhat); max-width: 30ch; }
-  .tinh-nang .so { position: absolute; top: -6px; left: -6px; width: 38px; height: 38px; background: var(--do); color: #fff; border: var(--vien); display: grid; place-items: center; font-weight: 800; }
-
   /* ================= BÊN TRONG APP: băng ảnh tự chạy ================= */
-  .ben-trong { background: var(--ngoc); padding: 110px 0 100px; margin-top: 40px; clip-path: polygon(0 0, 100% 56px, 100% 100%, 0 calc(100% - 56px)); }
+  .ben-trong { background: var(--ngoc); padding: 90px 0 90px; margin-top: 0; clip-path: polygon(0 0, 100% 56px, 100% 100%, 0 calc(100% - 56px)); }
   .bang-o { position: relative; }
   .bang {
     display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -212,18 +171,8 @@
   .bang-o.dung .cham i.on::after { animation: none; }
   @keyframes chay { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  /* ================= LỘ TRÌNH 6 VÙNG ĐẤT ================= */
-  .lo-trinh { padding: 96px 0 30px; }
-  .vung { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .vung article { position: relative; aspect-ratio: 5 / 6; border: var(--vien); box-shadow: 5px 5px 0 var(--muc); overflow: hidden; background: var(--the); }
-  .vung .nen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .vung .tm-v { position: absolute; left: 50%; bottom: 4%; width: 66%; transform: translateX(-50%); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
-  .vung article:hover .tm-v { transform: translateX(-50%) translateY(-8px); }
-  .vung .ten { position: absolute; top: 0; left: 0; background: var(--muc); color: #fff; font-weight: 800; padding: 3px 10px; font-size: 15px; }
-  .vung .dem { position: absolute; right: 8px; bottom: 8px; background: var(--the); border: 2px solid var(--muc); padding: 1px 8px; font-weight: 800; font-size: 14px; }
-
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
-  .cuoi { position: relative; margin-top: 80px; padding-bottom: clamp(300px, 46vw, 520px); overflow: hidden; background: #f7ece6; }
+  .cuoi { position: relative; margin-top: 0; padding-bottom: clamp(300px, 46vw, 520px); overflow: hidden; background: #f7ece6; }
   .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(320px, 50vw, 560px); object-fit: cover; object-position: 50% 100%; }
   .cuoi .khung { position: relative; z-index: 2; text-align: center; padding-top: 56px; }
   .cuoi .cua-hang { margin: 0 auto; }
@@ -260,9 +209,6 @@
   @media (min-width: 640px) {
     .khung { padding-left: 28px; padding-right: 28px; }
     .cua-hang { grid-template-columns: 1fr 1fr; }
-    .luoi { grid-template-columns: repeat(2, 1fr); }
-    .vung { grid-template-columns: repeat(3, 1fr); }
-    .tren nav a.an-dt { display: inline; }
   }
   /* ================= LAPTOP ================= */
   @media (min-width: 960px) {
@@ -272,9 +218,6 @@
     .dau-chu { flex: 1 1 54%; padding-bottom: 14vh; }
     .san { flex: 0 0 40%; max-width: 460px; align-self: flex-end; margin: 0; padding-bottom: 8vh; }
     .dau::before { background: linear-gradient(90deg, rgba(247,240,229,.94) 0%, rgba(247,240,229,.8) 42%, rgba(247,240,229,0) 62%); }
-    .luoi { grid-template-columns: repeat(3, 1fr); }
-    .vung { grid-template-columns: repeat(6, 1fr); }
-    .vung article { aspect-ratio: 3 / 5; }
     .bang { padding-left: calc(50% - 150px); padding-right: calc(50% - 150px); }
     .bang figure { flex-basis: 300px; }
   }
@@ -290,8 +233,6 @@
   <div class="khung">
     <a class="logo" href="#"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
     <nav>
-      <a class="an-dt" href="#phuong-phap">Cách học</a>
-      <a class="an-dt" href="#lo-trinh">Lộ trình</a>
       <a class="tai" href="#tai-app">Tải app</a>
     </nav>
   </div>
@@ -324,44 +265,6 @@
   </div>
 </header>
 
-<section class="khoi-do">
-  <div class="khung giua">
-    <h2 data-vao>Bạn đã biết chữ Hán<br>mà không hề hay biết!</h2>
-    <p class="phu" data-vao style="--tre:.1s">Người Việt nói từ Hán Việt mỗi ngày. Chạm vào thẻ để xem chữ Hán ẩn bên trong.</p>
-    <div class="the-lat">
-      <div class="lat" data-vao style="--tre:.1s" role="button" tabindex="0" aria-label="Lật thẻ khán giả">
-        <div class="truoc"><span class="goi">bạn vẫn nói</span><span class="tu"><b>khán</b> giả</span></div>
-        <div class="sau"><span class="han">看</span><span class="am">KHÁN · xem</span></div>
-      </div>
-      <div class="lat" data-vao style="--tre:.2s" role="button" tabindex="0" aria-label="Lật thẻ gia đình">
-        <div class="truoc"><span class="goi">bạn vẫn nói</span><span class="tu"><b>gia</b> đình</span></div>
-        <div class="sau"><span class="han">家</span><span class="am">GIA · nhà</span></div>
-      </div>
-      <div class="lat" data-vao style="--tre:.3s" role="button" tabindex="0" aria-label="Lật thẻ học sinh">
-        <div class="truoc"><span class="goi">bạn vẫn nói</span><span class="tu"><b>học</b> sinh</span></div>
-        <div class="sau"><span class="han">学</span><span class="am">HỌC · học</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="phuong-phap" id="phuong-phap">
-  <div class="khung">
-    <div class="giua">
-      <h2 data-vao>Vì sao học với Tiểu Mặc<br><em>lại nhớ lâu?</em></h2>
-      <p class="phu" data-vao style="--tre:.1s">Không học vẹt. Mỗi chữ có câu chuyện riêng, luyện ngay, ôn đúng lúc.</p>
-    </div>
-    <div class="luoi">
-      <div class="tinh-nang" data-vao><div class="hinh"><span class="so">1</span><img src="anh/tranh_huu.svg" alt="Tranh người tựa gốc cây"></div><h3>Chữ là bức tranh</h3><p>Tách chữ thành từng bộ phận, mỗi bộ phận một ý nghĩa: 亻 người + 木 cây = 休 nghỉ ngơi.</p></div>
-      <div class="tinh-nang" data-vao style="--tre:.1s"><div class="hinh"><span class="so">2</span><img src="anh/mat_read.svg" alt=""></div><h3>Mỗi chữ một truyện</h3><p>Truyện tranh ngắn, mẹo nhớ và phát âm chuẩn — đọc là hiểu vì sao chữ trông như vậy.</p></div>
-      <div class="tinh-nang" data-vao style="--tre:.2s"><div class="hinh"><span class="so">3</span><img src="anh/mat_think.svg" alt=""></div><h3>Luyện tập ngay</h3><p>Chọn nghĩa, âm Hán Việt, pinyin. Chọn sai là có lời giải thích “Vì sao?” tức thì.</p></div>
-      <div class="tinh-nang" data-vao><div class="hinh"><span class="so">4</span><img src="anh/mat_oops.svg" alt=""></div><h3>Viết đúng thứ tự nét</h3><p>Tô theo mẫu từng nét, viết sai là biết ngay.</p></div>
-      <div class="tinh-nang" data-vao style="--tre:.1s"><div class="hinh"><span class="so">5</span><img src="anh/mat_sleep.svg" alt=""></div><h3>Ôn đúng lúc sắp quên</h3><p>Lịch ôn tự động nhắc bạn trước khi quên; cứ 10 chữ có một chặng ôn.</p></div>
-      <div class="tinh-nang" data-vao style="--tre:.2s"><div class="hinh"><span class="so">6</span><img src="anh/mat_happy.svg" alt=""></div><h3>Học mỗi ngày có quà</h3><p>Điểm danh, mặc đồ mới cho Tiểu Mặc, sưu tầm con dấu thành tựu.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="ben-trong">
   <div class="khung giua">
     <h2 data-vao>Xem bên trong app</h2>
@@ -381,23 +284,6 @@
       <button type="button" id="lui" aria-label="Ảnh trước">←</button>
       <div class="cham" id="cham"></div>
       <button type="button" id="toi" aria-label="Ảnh sau">→</button>
-    </div>
-  </div>
-</section>
-
-<section class="lo-trinh" id="lo-trinh">
-  <div class="khung">
-    <div class="giua">
-      <h2 data-vao>Từ bộ thủ đến <em>HSK 9</em></h2>
-      <p class="phu" data-vao style="--tre:.1s">Đi cùng Tiểu Mặc qua 6 vùng đất — tổng cộng 3.526 chữ.</p>
-    </div>
-    <div class="vung">
-      <article data-vao><img class="nen" src="anh/canh_bothu.svg" alt=""><img class="tm-v" src="anh/tm_bothu.svg" alt=""><span class="ten">Bộ thủ</span><span class="dem">214 chữ</span></article>
-      <article data-vao style="--tre:.08s"><img class="nen" src="anh/canh_hsk1.svg" alt=""><img class="tm-v" src="anh/tm_hsk1.svg" alt=""><span class="ten">HSK 1</span><span class="dem">300 chữ</span></article>
-      <article data-vao style="--tre:.16s"><img class="nen" src="anh/canh_hsk23.svg" alt=""><img class="tm-v" src="anh/tm_hsk23.svg" alt=""><span class="ten">HSK 2–3</span><span class="dem">600 chữ</span></article>
-      <article data-vao style="--tre:.24s"><img class="nen" src="anh/canh_hsk46.svg" alt=""><img class="tm-v" src="anh/tm_hsk46.svg" alt=""><span class="ten">HSK 4–6</span><span class="dem">895 chữ</span></article>
-      <article data-vao style="--tre:.32s"><img class="nen" src="anh/canh_hsk79.svg" alt=""><img class="tm-v" src="anh/tm_hsk79.svg" alt=""><span class="ten">HSK 7–9</span><span class="dem">1076 chữ</span></article>
-      <article data-vao style="--tre:.4s"><img class="nen" src="anh/canh_ext.svg" alt=""><img class="tm-v" src="anh/tm_ext.svg" alt=""><span class="ten">Mở rộng</span><span class="dem">441 chữ</span></article>
     </div>
   </div>
 </section>
@@ -528,13 +414,6 @@
     }
   }).catch(function () { noi('Học chữ Hán cùng Tiểu Mặc nha!'); });
 
-  // ---------- Thẻ lật: từ Hán Việt → chữ Hán ----------
-  document.querySelectorAll('.lat').forEach(function (t) {
-    function doi() { t.classList.toggle('mo'); }
-    t.addEventListener('click', doi);
-    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doi(); } });
-  });
-
   // ---------- Băng ảnh tự chạy ----------
   var bangO = document.getElementById('bang-o'), bang = document.getElementById('bang');
   var the = bang.querySelectorAll('figure'), cham = document.getElementById('cham'), N = the.length, dang = -1;
@@ -587,14 +466,10 @@
       ds.forEach(function (d) {
         if (!d.isIntersecting) return;
         d.target.classList.add('vao'); io.unobserve(d.target);
-        if (d.target.classList.contains('lat')) {
-          var tre = parseFloat(d.target.style.getPropertyValue('--tre')) || 0;
-          setTimeout(function () { d.target.classList.add('mo'); }, 1000 + tre * 2500);
-        }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
     vao.forEach(function (e) { io.observe(e); });
-  } else vao.forEach(function (e) { e.classList.add('vao'); if (e.classList.contains('lat')) e.classList.add('mo'); });
+  } else vao.forEach(function (e) { e.classList.add('vao'); });
 
   // ---------- Thanh tải cố định ----------
   var dauNut = document.querySelector('[data-cua-hang]'), cuoi = document.querySelector('.cuoi'), doi = false;
