@@ -388,6 +388,13 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js [data-vao] { opacity: 1 !important; transform: none !important; }
   }
+  /* Điện thoại: thanh điều hướng cao ~56px (đệm 12px), logo 32px, nút "Đi thôi!" nhỏ. */
+  @media (max-width: 639px) {
+    .tren, .tren.noi { padding: 12px 0; }
+    #dau, #ben-trong, #vui, #tai-app { scroll-margin-top: 60px; }
+    .dau-luoi { padding-top: 74px !important; }
+  }
+
   /* ================= ĐIỆN THOẠI: cỡ chữ & khối nhỏ gọn (đặt cuối để thắng các quy tắc trên) ================= */
   @media (max-width: 639px) {
     :root { --vien: 2px solid var(--muc); }
