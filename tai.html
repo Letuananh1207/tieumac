@@ -347,7 +347,9 @@
     .tren, .tren.noi { background: var(--giay); padding: 6px 0; }
     .tren.noi { box-shadow: 0 2px 0 var(--muc); }
     .tren .dieu-huong a:not(.tai) { display: none; }
-    .tren .dieu-huong .tai { font-size: 14px; padding: 0 14px; box-shadow: 2px 2px 0 var(--do); min-height: 44px; }
+    .tren .dieu-huong .tai { font-size: 13px; padding: 0 11px; min-height: 32px; border-width: 2px; box-shadow: 2px 2px 0 var(--do); }
+    /* Nút nhỏ nhưng vùng chạm vẫn ~44px. */
+    .tren .dieu-huong .tai::after { content: ""; position: absolute; inset: -6px -4px; }
     .logo span { display: block; font-size: 17px; }
     .logo img { width: 36px; height: 36px; }
     .dau-luoi { padding-top: 74px; }
