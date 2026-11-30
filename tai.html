@@ -104,13 +104,7 @@
   .tren nav a.an-dt { display: none; }
   .tren .tai { background: var(--muc); color: #fff; padding: 9px 16px; border: var(--vien); box-shadow: 3px 3px 0 var(--do); }
 
-  /* Nút cửa hàng ở màn đầu: điện thoại chỉ hiện nút của đúng loại máy. */
-  .nut-dau { display: grid; gap: 10px; max-width: 320px; margin: 18px auto 0; }
-  .nut-dau .nut { min-height: 54px; padding: 8px 16px; box-shadow: 4px 4px 0 var(--do); }
-  .nut-dau .nut b { font-size: 18px; }
-  .nut-dau .nut { text-align: left; }
-  .dau-chu .dan-ngan { display: none; }
-  @media (min-width: 640px) { .nut-dau.hai { grid-template-columns: 1fr 1fr; max-width: 460px; } }
+  .tra-loi { display: none; }
 
   /* ================= ĐẦU TRANG: cảnh tràn màn hình ================= */
   .dau { position: relative; min-height: 100vh; overflow: hidden; display: flex; }
@@ -335,7 +329,7 @@
     footer span { display: inline-flex; align-items: center; min-height: 44px; }
   }
 
-  /* Điện thoại + máy tính bảng dọc: nút cửa hàng ở màn đầu là nút chính, bỏ nút "Đi thôi!" trên đầu. */
+  /* Điện thoại + máy tính bảng dọc: bỏ nút "Đi thôi!" trên đầu. */
   @media (max-width: 959px) { .dieu-huong .tai { display: none; } }
   .cham-quat { justify-content: center; margin-top: 4px; }
   .cham-quat i.on::after { display: none; }
@@ -403,14 +397,16 @@
     .dau-chu h1 { font-size: min(6.1vw, 24px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 12px; }
     .loi-dan { font-size: 14px; line-height: 1.55; padding: 10px 14px 10px 18px; box-shadow: 3px 3px 0 var(--muc); }
     .loi-dan::before { width: 4px; }
-    .nut-dau { max-width: 280px; margin-top: 16px; }
-    .nut-dau .nut { min-height: 50px; padding: 6px 14px; box-shadow: 3px 3px 0 var(--do); }
-    .nut-dau .nut b { font-size: 16px; }
-    /* Màn đầu điện thoại chỉ còn: tiêu đề → một câu dẫn → một nút. */
+    /* Phần đầu điện thoại chỉ còn câu hỏi + cảnh thấp; câu trả lời thành một phần riêng ngay dưới. */
     .loi-dan { display: none; }
-    .dau-chu .dan-ngan { display: block; margin: 0 auto; max-width: 30ch; font-size: 15px; line-height: 1.5; color: #3d3830; text-wrap: balance; }
-    .nut-dau { margin-top: 14px; }
-    .dau .canh { height: 76vw; margin-top: -18px; }
+    .dau-chu h1 { margin-bottom: 0; }
+    .tra-loi { display: block; position: relative; z-index: 1; background: var(--muc); color: #fff; padding: 26px 0 28px; text-align: center; }
+    .tra-loi::before { content: ""; position: absolute; left: 50%; top: -9px; width: 18px; height: 18px; background: var(--muc); transform: translateX(-50%) rotate(45deg); }
+    .tra-loi p { margin: 0 auto; max-width: 32ch; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); text-wrap: balance; }
+    .tra-loi p + p { margin-top: 4px; }
+    .tra-loi .tra-loi-dau { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+    .tra-loi .tra-loi-dau::after { content: ""; display: block; width: 36px; height: 3px; background: var(--do); margin: 10px auto 0; }
+    .dau .canh { height: 56vw; margin-top: -8px; }
     .ben-trong { padding: 44px 0 22px; }
     .vui { padding: 40px 0 44px; }
     .vui-luoi { gap: 20px; }
@@ -464,11 +460,17 @@
         <p>Mỗi chữ là một trang truyện, mỗi trang truyện là một điều bất ngờ.</p>
         <p>Bạn sẽ thấy mình mong tới ngày mai để mở chữ tiếp theo.</p>
       </div>
-      <p class="dan-ngan">Học chữ Hán cũng có thể như thế:<br>mỗi chữ là một trang truyện.</p>
-      <div class="nut-dau" data-nut-dau></div>
     </div>
   </div>
 </header>
+
+<section class="tra-loi" aria-label="Học chữ Hán cũng có thể như thế">
+  <div class="khung">
+    <p class="tra-loi-dau">Học chữ Hán cũng có thể như thế.</p>
+    <p>Mỗi chữ là một trang truyện, mỗi trang truyện là một điều bất ngờ.</p>
+    <p>Bạn sẽ thấy mình mong tới ngày mai để mở chữ tiếp theo.</p>
+  </div>
+</section>
 
 <section class="ben-trong" id="ben-trong">
   <div class="khung vui-luoi luoi-dao">
@@ -577,7 +579,7 @@
   var mau = document.getElementById('mau-nut').content;
   // Google Play: nguồn đi theo referrer → Play Console (Thu hút người dùng) đếm được lượt cài theo nguồn.
   var tham = 'utm_source=' + nguon + '&utm_medium=trang_tai' + (chienDich ? '&utm_campaign=' + chienDich : '');
-  function dungNut(o, viTri, chiMot) {
+  function dungNut(o, viTri) {
     var nut = mau.cloneNode(true);
     var a = nut.querySelector('[data-may=android]'), i = nut.querySelector('[data-may=ios]');
     a.href += '&referrer=' + encodeURIComponent(tham);
@@ -587,15 +589,9 @@
     });
     if (ios) { i.classList.add('chinh'); nut.insertBefore(i, a); }
     else if (android) { a.classList.add('chinh'); }
-    // Màn đầu trên điện thoại: chỉ một nút của đúng cửa hàng.
-    if (chiMot) [a, i].forEach(function (n) { n.querySelector('small').textContent = 'Tải miễn phí trên'; });
-    if (chiMot && ios) a.remove();
-    else if (chiMot && android) i.remove();
-    else o.classList.add('hai');
     o.appendChild(nut);
   }
-  document.querySelectorAll('[data-cua-hang]').forEach(function (o) { dungNut(o, 'cuoi_trang', false); });
-  document.querySelectorAll('[data-nut-dau]').forEach(function (o) { dungNut(o, 'dau_trang', true); });
+  document.querySelectorAll('[data-cua-hang]').forEach(function (o) { dungNut(o, 'cuoi_trang'); });
 
   // ---------- Chấm vị trí cho băng ảnh (dưới 900px) ----------
   var quat = document.querySelector('.quat'), chamQ = document.querySelector('.cham-quat');
