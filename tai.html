@@ -104,6 +104,13 @@
   .tren nav a.an-dt { display: none; }
   .tren .tai { background: var(--muc); color: #fff; padding: 9px 16px; border: var(--vien); box-shadow: 3px 3px 0 var(--do); }
 
+  /* Nút cửa hàng ở màn đầu: điện thoại chỉ hiện nút của đúng loại máy. */
+  .nut-dau { display: grid; gap: 10px; max-width: 320px; margin: 18px auto 0; }
+  .nut-dau .nut { min-height: 54px; padding: 8px 16px; box-shadow: 4px 4px 0 var(--do); }
+  .nut-dau .nut b { font-size: 18px; }
+  .dau-chu .ghi-dau { margin: 8px auto 0; font-size: 13px; color: var(--nhat); max-width: none; }
+  @media (min-width: 640px) { .nut-dau.hai { grid-template-columns: 1fr 1fr; max-width: 460px; } }
+
   /* ================= ĐẦU TRANG: cảnh tràn màn hình ================= */
   .dau { position: relative; min-height: 100vh; overflow: hidden; display: flex; }
   @supports (min-height: 100svh) { .dau { min-height: 100svh; } }
@@ -309,20 +316,6 @@
   footer { line-height: 1.2; }
   footer a:hover { color: #fff; text-decoration: underline; }
 
-  /* Thanh tải cố định (điện thoại) */
-  .thanh {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--the); border-top: var(--vien);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px;
-    transform: translateY(110%); transition: transform .25s ease;
-  }
-  .thanh.hien { transform: none; }
-  .thanh img { width: 44px; height: 44px; border: 2px solid var(--muc); }
-  .thanh div { line-height: 1.25; }
-  .thanh b { display: block; }
-  .thanh small { color: var(--nhat); }
-  .thanh b { font-size: 16px; }
-  .thanh small { font-size: 13px; }
-  .thanh a { margin-left: auto; white-space: nowrap; -webkit-tap-highlight-color: transparent; background: var(--do); color: #fff; text-decoration: none; font-weight: 800; padding: 12px 18px; border: var(--vien); min-height: 48px; display: grid; place-items: center; }
 
   /* Hiện dần khi lướt */
   .js [data-vao] { opacity: 0; transform: translateY(36px); transition: opacity .6s ease var(--tre, 0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--tre, 0s); }
@@ -341,7 +334,7 @@
     footer span { display: inline-flex; align-items: center; min-height: 44px; }
   }
 
-  /* Điện thoại + máy tính bảng dọc: thanh tải đáy là nút chính, bỏ nút "Đi thôi!" trên đầu. */
+  /* Điện thoại + máy tính bảng dọc: nút cửa hàng ở màn đầu là nút chính, bỏ nút "Đi thôi!" trên đầu. */
   @media (max-width: 959px) { .dieu-huong .tai { display: none; } }
   .cham-quat { justify-content: center; margin-top: 4px; }
   .cham-quat i.on::after { display: none; }
@@ -361,13 +354,6 @@
     .vui-chu h2 { font-size: 30px; }
     .vui-chu h2 br { display: none; }
     .phu, .vui-chu .phu { margin-left: 0; color: #3d3830; font-size: 16.5px; line-height: 1.6; }
-    /* 5. Thanh tải mỏng, một dòng. */
-    .thanh { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 10px; border-top-width: 2px; }
-    .thanh img { width: 36px; height: 36px; }
-    .thanh b { font-size: 15px; }
-    .thanh small { font-size: 12px; white-space: nowrap; }
-    .thanh a { padding: 10px 16px; min-height: 44px; font-size: 16px; }
-    footer { padding-bottom: calc(24px + 60px + env(safe-area-inset-bottom)); }
     /* 6. Băng ảnh: thẻ to, căn giữa, có chấm vị trí. */
     .quat { gap: 14px; padding: 6px 10% 16px; margin: 0 -20px; scroll-padding: 0 10%; }
     .quat figure { flex-basis: 80%; }
@@ -379,7 +365,6 @@
     .cua-hang { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 959px) {
-    footer { padding-bottom: calc(24px + 70px + env(safe-area-inset-bottom)); }
     .dau { flex-direction: column; min-height: 0; }
     .dau-luoi { order: 1; padding-bottom: 10px; }
     .dau .canh { order: 2; position: relative; flex: none; height: min(100vw, 560px); margin-top: -30px; }
@@ -387,7 +372,6 @@
   /* ================= LAPTOP ================= */
   @media (min-width: 960px) {
     body { padding-bottom: 0; }
-    .thanh { display: none; }
     .dau-luoi { flex-direction: row; align-items: center; gap: 40px; padding-top: 80px; }
     .dau-chu { flex: 1 1 100%; padding-top: 6vh; }
     .dau .canh { height: 72%; }
@@ -412,6 +396,10 @@
     .dau-chu h1 { font-size: min(6.1vw, 24px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 12px; }
     .loi-dan { font-size: 14px; line-height: 1.55; padding: 10px 14px 10px 18px; box-shadow: 3px 3px 0 var(--muc); }
     .loi-dan::before { width: 4px; }
+    .nut-dau { max-width: 280px; margin-top: 16px; }
+    .nut-dau .nut { min-height: 50px; padding: 6px 14px; box-shadow: 3px 3px 0 var(--do); }
+    .nut-dau .nut b { font-size: 16px; }
+    .dau-chu .ghi-dau { font-size: 12px; margin-top: 7px; }
     .dau .canh { height: 76vw; margin-top: -18px; }
     .ben-trong { padding: 44px 0 22px; }
     .vui { padding: 40px 0 44px; }
@@ -419,8 +407,9 @@
     .nhan-muc { font-size: 10.5px; padding: 2px 8px; margin-bottom: 8px; }
     .vui-chu h2 { font-size: 23px; line-height: 1.22; margin-bottom: 8px; }
     .phu, .vui-chu .phu { font-size: 15px; line-height: 1.55; }
-    .quat { padding: 4px 17% 12px; scroll-padding: 0 17%; gap: 12px; }
-    .quat figure { flex-basis: 66%; box-shadow: 4px 4px 0 var(--muc); }
+    /* Thẻ cùng cỡ với thẻ phần "Có vui không?" (150px), vuốt ngang, bám mép trái. */
+    .quat { padding: 4px 20px 12px; scroll-padding: 0 20px; gap: 12px; }
+    .quat figure { flex: 0 0 150px; scroll-snap-align: start; box-shadow: 4px 4px 0 var(--muc); }
     .cham { gap: 6px; }
     .cham i { width: 8px; height: 8px; }
     .cham i.on { width: 22px; }
@@ -438,12 +427,7 @@
     .nut small { font-size: 10.5px; }
     .nut .mui { font-size: 18px; }
     .meo { font-size: 11.5px; }
-    .thanh { padding: 7px 12px calc(7px + env(safe-area-inset-bottom)); gap: 9px; }
-    .thanh img { width: 32px; height: 32px; }
-    .thanh b { font-size: 14px; }
-    .thanh small { font-size: 11.5px; }
-    .thanh a { padding: 8px 14px; min-height: 42px; font-size: 14.5px; box-shadow: 2px 2px 0 var(--muc); }
-    footer { font-size: 12px; padding-bottom: calc(20px + 56px + env(safe-area-inset-bottom)); }
+    footer { font-size: 12px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
   }
 </style>
 </head>
@@ -470,6 +454,8 @@
         <p>Mỗi chữ là một trang truyện, mỗi trang truyện là một điều bất ngờ.</p>
         <p>Bạn sẽ thấy mình mong tới ngày mai để mở chữ tiếp theo.</p>
       </div>
+      <div class="nut-dau" data-nut-dau></div>
+      <p class="ghi-dau">Miễn phí · không quảng cáo</p>
     </div>
   </div>
 </header>
@@ -518,12 +504,6 @@
 <footer>
   <a href="mailto:hotro.tieumac@gmail.com">hotro.tieumac@gmail.com</a><i>·</i><a href="index.html">Chính sách</a><i>·</i><a href="dieu-khoan.html">Điều khoản</a><i>·</i><span>© Tiểu Mặc</span>
 </footer>
-
-<div class="thanh" id="thanh" aria-label="Tải ứng dụng">
-  <img src="icon.png" alt="">
-  <div><b>Tiểu Mặc</b><small>Không quảng cáo</small></div>
-  <a id="thanh-tai" href="#tai-app">Tải miễn phí</a>
-</div>
 
 <template id="mau-nut">
   <a class="nut" data-may="android" href="https://play.google.com/store/apps/details?id=com.tieumac.app">
@@ -587,32 +567,24 @@
   var mau = document.getElementById('mau-nut').content;
   // Google Play: nguồn đi theo referrer → Play Console (Thu hút người dùng) đếm được lượt cài theo nguồn.
   var tham = 'utm_source=' + nguon + '&utm_medium=trang_tai' + (chienDich ? '&utm_campaign=' + chienDich : '');
-  document.querySelectorAll('[data-cua-hang]').forEach(function (o) {
+  function dungNut(o, viTri, chiMot) {
     var nut = mau.cloneNode(true);
     var a = nut.querySelector('[data-may=android]'), i = nut.querySelector('[data-may=ios]');
     a.href += '&referrer=' + encodeURIComponent(tham);
     if (APPLE_PT) i.href += '?pt=' + APPLE_PT + '&ct=' + encodeURIComponent(nguon + (chienDich ? '_' + chienDich : '')) + '&mt=8';
     [a, i].forEach(function (n) {
-      n.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: n.dataset.may === 'ios' ? 'app_store' : 'google_play', vi_tri: 'cuoi_trang' }); });
+      n.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: n.dataset.may === 'ios' ? 'app_store' : 'google_play', vi_tri: viTri }); });
     });
     if (ios) { i.classList.add('chinh'); nut.insertBefore(i, a); }
     else if (android) { a.classList.add('chinh'); }
+    // Màn đầu trên điện thoại: chỉ một nút của đúng cửa hàng.
+    if (chiMot && ios) a.remove();
+    else if (chiMot && android) i.remove();
+    else o.classList.add('hai');
     o.appendChild(nut);
-  });
-  // ---------- Thanh tải dính đáy (dưới 960px) ----------
-  var thanh = document.getElementById('thanh'), thanhTai = document.getElementById('thanh-tai');
-  var linkPlay = document.querySelector('[data-cua-hang] [data-may=android]');
-  var linkIos = document.querySelector('[data-cua-hang] [data-may=ios]');
-  if (ios || android) {
-    thanhTai.href = (ios ? linkIos : linkPlay).href;
-    thanhTai.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: ios ? 'app_store' : 'google_play', vi_tri: 'thanh_day' }); });
   }
-  var cuoiTrang = document.getElementById('tai-app'), daThayCuoi = false;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (ds) { daThayCuoi = ds[0].isIntersecting; capNhatThanh(); }, { threshold: .25 }).observe(cuoiTrang);
-  }
-  function capNhatThanh() { thanh.classList.toggle('hien', !daThayCuoi); }
-  setTimeout(capNhatThanh, dong ? 0 : 600);
+  document.querySelectorAll('[data-cua-hang]').forEach(function (o) { dungNut(o, 'cuoi_trang', false); });
+  document.querySelectorAll('[data-nut-dau]').forEach(function (o) { dungNut(o, 'dau_trang', true); });
 
   // ---------- Chấm vị trí cho băng ảnh (dưới 900px) ----------
   var quat = document.querySelector('.quat'), chamQ = document.querySelector('.cham-quat');
@@ -620,14 +592,17 @@
     var the = [].slice.call(quat.querySelectorAll('figure'));
     the.forEach(function (f, k) {
       var c = document.createElement('i'); chamQ.appendChild(c);
-      c.addEventListener('click', function () { quat.scrollTo({ left: f.offsetLeft - (quat.clientWidth - f.clientWidth) / 2, behavior: 'smooth' }); });
+      c.addEventListener('click', function () { quat.scrollTo({ left: innerWidth < 640 ? f.offsetLeft - the[0].offsetLeft : f.offsetLeft - (quat.clientWidth - f.clientWidth) / 2, behavior: 'smooth' }); });
     });
     var chams = chamQ.querySelectorAll('i');
-    var ioQ = new IntersectionObserver(function (ds) {
-      ds.forEach(function (d) { if (d.intersectionRatio > .6) { var k = the.indexOf(d.target); chams.forEach(function (c, j) { c.classList.toggle('on', j === k); }); } });
-    }, { root: quat, threshold: [.6] });
-    the.forEach(function (f) { ioQ.observe(f); });
-    chams[0].classList.add('on');
+    // Chấm sáng theo thẻ đang ở mép trái (đã cuộn hết thì chấm cuối).
+    function danhCham() {
+      var k = 0, x = quat.scrollLeft;
+      the.forEach(function (f, j) { if (f.offsetLeft - the[0].offsetLeft <= x + 10) k = j; });
+      if (x + quat.clientWidth >= quat.scrollWidth - 4) k = the.length - 1;
+      chams.forEach(function (c, j) { c.classList.toggle('on', j === k); });
+    }
+    quat.addEventListener('scroll', function () { requestAnimationFrame(danhCham); }, { passive: true }); danhCham();
   }
 
   // Thanh trên có nền giấy + viền khi đã lướt xuống.
