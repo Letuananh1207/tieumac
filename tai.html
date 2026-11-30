@@ -329,8 +329,8 @@
     footer span { display: inline-flex; align-items: center; min-height: 44px; }
   }
 
-  /* Điện thoại + máy tính bảng dọc: bỏ nút "Đi thôi!" trên đầu. */
-  @media (max-width: 959px) { .dieu-huong .tai { display: none; } }
+  
+
   .cham-quat { justify-content: center; margin-top: 4px; }
   .cham-quat i.on::after { display: none; }
   @media (min-width: 900px) { .cham-quat { display: none; } }
@@ -344,9 +344,10 @@
   /* ================= ĐIỆN THOẠI: làm gọn ================= */
   @media (max-width: 639px) {
     /* 1. Đầu trang: chỉ logo + tên, nền đặc. */
-    .tren, .tren.noi { background: var(--giay); padding: 8px 0; }
+    .tren, .tren.noi { background: var(--giay); padding: 6px 0; }
     .tren.noi { box-shadow: 0 2px 0 var(--muc); }
-    .tren .dieu-huong { display: none; }
+    .tren .dieu-huong a:not(.tai) { display: none; }
+    .tren .dieu-huong .tai { font-size: 14px; padding: 0 14px; box-shadow: 2px 2px 0 var(--do); min-height: 44px; }
     .logo span { display: block; font-size: 17px; }
     .logo img { width: 36px; height: 36px; }
     .dau-luoi { padding-top: 74px; }
