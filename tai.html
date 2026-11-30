@@ -445,11 +445,55 @@
   if (/musical_ly|BytedanceWebview|TikTok|FBAN|FBAV|FB_IAB|Instagram|Zalo|Messenger|Line\//i.test(ua)) document.getElementById('meo').hidden = false;
   var cho = function (ms) { return new Promise(function (r) { setTimeout(r, dong ? 0 : ms); }); };
 
+  // ---------- Đo nguồn quảng bá ----------
+  // Mỗi nơi đặt một link riêng: tai.html?nguon=tiktok · youtube · facebook … (nhận cả utm_source).
+  // Không có tham số thì đoán theo trang trước / trình duyệt nhúng; còn lại là "truc_tiep".
+  // Gửi PostHog ẩn danh (không cookie, không hồ sơ người dùng): lượt xem trang + lượt bấm nút cửa hàng.
+  var PH_KEY = 'phc_rHQ4sSxqZP74rzVPAijsTibXWJxCxPjTppZR2JEm9GKg', PH_HOST = 'https://us.i.posthog.com';
+  var APPLE_PT = ''; // Provider token của App Store Connect (Analytics → Campaigns) — có thì link iOS mang nguồn.
+  var q = new URLSearchParams(location.search);
+  var sach = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); };
+  var nguon = sach(q.get('nguon') || q.get('utm_source'));
+  if (!nguon) {
+    var tu = document.referrer;
+    nguon = /tiktok/i.test(tu) || /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'tiktok'
+      : /youtube|youtu\.be/i.test(tu) ? 'youtube'
+      : /facebook|fb\.com|messenger/i.test(tu) || /FBAN|FBAV|FB_IAB|Messenger/i.test(ua) ? 'facebook'
+      : /instagram/i.test(tu) || /Instagram/i.test(ua) ? 'instagram'
+      : /zalo/i.test(tu) || /Zalo/i.test(ua) ? 'zalo'
+      : tu && tu.indexOf(location.host) < 0 ? sach(tu.split('/')[2]) || 'khac' : 'truc_tiep';
+  }
+  var chienDich = sach(q.get('cd') || q.get('utm_campaign'));
+  var luot = (function () {
+    try { var v = sessionStorage.getItem('tm_luot'); if (!v) { v = 'web-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('tm_luot', v); } return v; }
+    catch (e) { return 'web-' + Math.random().toString(36).slice(2, 12); }
+  })();
+  function guiSuKien(ten, them) {
+    if (!PH_KEY) return;
+    var p = { $process_person_profile: false, $current_url: location.href, $pathname: location.pathname,
+      $referrer: document.referrer || '$direct', nguon: nguon, chien_dich: chienDich || null,
+      may: ios ? 'ios' : android ? 'android' : 'khac' };
+    for (var k in them) p[k] = them[k];
+    var body = JSON.stringify({ api_key: PH_KEY, event: ten, distinct_id: luot, properties: p });
+    var url = PH_HOST + '/e/';
+    // text/plain để khỏi hỏi trước (preflight); sendBeacon vẫn gửi được khi trang chuyển sang cửa hàng.
+    if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+    try { fetch(url, { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
+  }
+  guiSuKien('$pageview', {});
+
   // ---------- Nút cửa hàng ----------
   var mau = document.getElementById('mau-nut').content;
+  // Google Play: nguồn đi theo referrer → Play Console (Thu hút người dùng) đếm được lượt cài theo nguồn.
+  var tham = 'utm_source=' + nguon + '&utm_medium=trang_tai' + (chienDich ? '&utm_campaign=' + chienDich : '');
   document.querySelectorAll('[data-cua-hang]').forEach(function (o) {
     var nut = mau.cloneNode(true);
     var a = nut.querySelector('[data-may=android]'), i = nut.querySelector('[data-may=ios]');
+    a.href += '&referrer=' + encodeURIComponent(tham);
+    if (APPLE_PT) i.href += '?pt=' + APPLE_PT + '&ct=' + encodeURIComponent(nguon + (chienDich ? '_' + chienDich : '')) + '&mt=8';
+    [a, i].forEach(function (n) {
+      n.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: n.dataset.may === 'ios' ? 'app_store' : 'google_play' }); });
+    });
     if (ios) { i.classList.add('chinh'); nut.insertBefore(i, a); }
     else if (android) { a.classList.add('chinh'); }
     o.appendChild(nut);
