@@ -11,12 +11,24 @@
 <meta property="og:description" content="Học chữ Hán cũng có thể như thế. Mỗi chữ là một trang truyện — học cùng Tiểu Mặc, hoàn toàn miễn phí, không quảng cáo.">
 <meta property="og:image" content="https://letuananh1207.github.io/tieumac/anh/chia_se.jpg">
 <meta property="og:url" content="https://letuananh1207.github.io/tieumac/tai.html">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon-96.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="preload" href="anh/canh_dau.svg" as="fetch" crossorigin>
+<link rel="preload" href="anh/canh_dau.svg" as="fetch" crossorigin fetchpriority="high">
+<!-- Tư thế Tiểu Mặc trong cảnh đầu: tải ngay cùng HTML, không chờ canh_dau.svg + script. -->
+<link rel="preload" href="anh/tt/tm_tua_cay.svg" as="image">
+<link rel="preload" href="anh/tt/tm_chay_1.svg" as="image">
+<link rel="preload" href="anh/tt/tm_chay_2.svg" as="image">
+<link rel="preload" href="anh/tt/tm_mua_gay_1.svg" as="image">
+<link rel="preload" href="anh/tt/tm_mua_gay_2.svg" as="image">
+<link rel="preload" href="anh/tt/tm_go_cua_1.svg" as="image">
+<link rel="preload" href="anh/tt/tm_go_cua_2.svg" as="image">
+<link rel="preload" href="anh/tt/tm_rai_hat_1.svg" as="image">
+<link rel="preload" href="anh/tt/tm_rai_hat_2.svg" as="image">
+<link rel="preload" href="anh/tt/tm_keo_cay_1.svg" as="image">
+<link rel="preload" href="anh/tt/tm_keo_cay_2.svg" as="image">
 <style>
   :root {
     --do: #b23a2b;
@@ -450,7 +462,7 @@
 
 <div class="tren">
   <div class="khung">
-    <a class="logo" href="#dau"><img src="icon.png" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
+    <a class="logo" href="#dau"><img src="icon-96.webp" width="40" height="40" alt=""><span>Tiểu Mặc<small>小墨 · HỌC CHỮ HÁN</small></span></a>
     <nav class="dieu-huong" aria-label="Các phần của trang">
       <a href="#ben-trong" data-muc="ben-trong">Học khó không?</a>
       <a href="#vui" data-muc="vui">Có vui không?</a>
@@ -491,11 +503,11 @@
       <p class="phu" data-vao style="--tre:.1s">Không cần học thuộc lòng. Tiểu Mặc kể vì sao chữ trông như vậy, bạn tự tay viết lại từng nét, và chữ quay lại đúng lúc bạn sắp quên. Mỗi ngày một chữ là đủ.</p>
     </div>
     <div class="quat">
-      <figure data-vao style="--k:-2;--tre:0.00s"><img src="anh/02_chu_la_tranh.webp" width="600" height="1067" alt="Nhìn hình, hiểu nghĩa chữ: 亻 người + 木 cây = 休 nghỉ ngơi"></figure>
-      <figure data-vao style="--k:-1;--tre:0.08s"><img src="anh/03_truyen.webp" width="600" height="1067" alt="Mỗi chữ một truyện tranh" loading="lazy"></figure>
-      <figure data-vao style="--k:0;--tre:0.16s"><img src="anh/04_vi_sao.webp" width="600" height="1067" alt="Sai đâu, hiểu ngay đó" loading="lazy"></figure>
-      <figure data-vao style="--k:1;--tre:0.24s"><img src="anh/05_thu_tu_net.webp" width="600" height="1067" alt="Viết đúng thứ tự nét" loading="lazy"></figure>
-      <figure data-vao style="--k:2;--tre:0.32s"><img src="anh/06_on_tap.webp" width="600" height="1067" alt="Ôn đúng lúc sắp quên" loading="lazy"></figure>
+      <figure data-vao style="--k:-2;--tre:0.00s"><img src="anh/02_chu_la_tranh.webp" width="600" height="1067" decoding="async" fetchpriority="low" alt="Nhìn hình, hiểu nghĩa chữ: 亻 người + 木 cây = 休 nghỉ ngơi" loading="lazy"></figure>
+      <figure data-vao style="--k:-1;--tre:0.08s"><img src="anh/03_truyen.webp" width="600" height="1067" decoding="async" fetchpriority="low" alt="Mỗi chữ một truyện tranh" loading="lazy"></figure>
+      <figure data-vao style="--k:0;--tre:0.16s"><img src="anh/04_vi_sao.webp" width="600" height="1067" decoding="async" fetchpriority="low" alt="Sai đâu, hiểu ngay đó" loading="lazy"></figure>
+      <figure data-vao style="--k:1;--tre:0.24s"><img src="anh/05_thu_tu_net.webp" width="600" height="1067" decoding="async" fetchpriority="low" alt="Viết đúng thứ tự nét" loading="lazy"></figure>
+      <figure data-vao style="--k:2;--tre:0.32s"><img src="anh/06_on_tap.webp" width="600" height="1067" decoding="async" fetchpriority="low" alt="Ôn đúng lúc sắp quên" loading="lazy"></figure>
     </div>
     <div class="cham cham-quat" aria-hidden="true"></div>
   </div>
@@ -509,8 +521,8 @@
       <p class="phu" data-vao style="--tre:.1s">Cùng Tiểu Mặc đi qua sáu vùng đất, từ rừng trúc bộ thủ tới cung điện HSK 9. Điểm danh mỗi ngày để mở phụ kiện mới, học càng xa càng nhiều con dấu thành tựu.</p>
     </div>
     <div class="vui-anh">
-      <figure data-vao><img src="anh/07_lo_trinh.webp" width="600" height="1067" loading="lazy" alt="Lộ trình sáu vùng đất từ bộ thủ đến HSK 9"></figure>
-      <figure data-vao style="--tre:.12s"><img src="anh/08_qua.webp" width="600" height="1067" loading="lazy" alt="Điểm danh mỗi ngày, mặc đồ mới cho Tiểu Mặc"></figure>
+      <figure data-vao><img src="anh/07_lo_trinh.webp" width="600" height="1067" decoding="async" fetchpriority="low" loading="lazy" alt="Lộ trình sáu vùng đất từ bộ thủ đến HSK 9"></figure>
+      <figure data-vao style="--tre:.12s"><img src="anh/08_qua.webp" width="600" height="1067" decoding="async" fetchpriority="low" loading="lazy" alt="Điểm danh mỗi ngày, mặc đồ mới cho Tiểu Mặc"></figure>
     </div>
   </div>
 </section>
