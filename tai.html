@@ -79,7 +79,7 @@
   .nut-nho svg { width: 20px; height: 20px; flex: none; }
   .nut-nho small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .04em; opacity: .7; text-transform: uppercase; }
   .dau-chu { text-align: center; margin: 0 auto; }
-  .dau-chu h1 { font-size: clamp(28px, 5.6vw, 58px); line-height: 1.15; margin: 0 auto 14px; max-width: 18ch; }
+  .dau-chu h1 { font-size: min(6.6vw, clamp(28px, 5.6vw, 58px)); line-height: 1.15; margin: 0 auto 14px; max-width: 18ch; }
   .dau-chu h1 .do { display: inline; white-space: nowrap; }
   .dau-chu h1 .nw { display: inline-block; white-space: nowrap; }
   @media (max-width: 640px) { .dau-chu .dong-nho { max-width: 34ch; } }
@@ -305,7 +305,8 @@
 
   footer { text-align: center; font-size: 13px; color: rgba(255,255,255,.55); padding: 18px 20px 24px; background: #2E3A5C; border-top: 1px solid rgba(255,255,255,.12); }
   footer i { font-style: normal; margin: 0 8px; opacity: .5; }
-  footer a { color: rgba(255,255,255,.75); text-decoration: none; }
+  footer a { color: rgba(255,255,255,.75); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; white-space: nowrap; }
+  footer { line-height: 1.2; }
   footer a:hover { color: #fff; text-decoration: underline; }
 
   /* Thanh tải cố định (điện thoại) */
@@ -319,11 +320,26 @@
   .thanh div { line-height: 1.25; }
   .thanh b { display: block; }
   .thanh small { color: var(--nhat); }
-  .thanh a { margin-left: auto; background: var(--do); color: #fff; text-decoration: none; font-weight: 800; padding: 12px 18px; border: var(--vien); min-height: 48px; display: grid; place-items: center; }
+  .thanh b { font-size: 16px; }
+  .thanh small { font-size: 13px; }
+  .thanh a { margin-left: auto; white-space: nowrap; -webkit-tap-highlight-color: transparent; background: var(--do); color: #fff; text-decoration: none; font-weight: 800; padding: 12px 18px; border: var(--vien); min-height: 48px; display: grid; place-items: center; }
 
   /* Hiện dần khi lướt */
   .js [data-vao] { opacity: 0; transform: translateY(36px); transition: opacity .6s ease var(--tre, 0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--tre, 0s); }
   .js [data-vao].vao { opacity: 1; transform: none; }
+
+  /* Điện thoại: bớt khoảng trống giữa các phần để nút tải đến sớm hơn. */
+  @media (max-width: 639px) {
+    .ben-trong { padding: 64px 0 28px; }
+    .quat { padding-bottom: 14px; }
+    .vui { padding: 56px 0 60px; }
+    .vui-luoi { gap: 26px; }
+    .vui-anh figure:nth-child(2) { margin-top: 28px; }
+    .cuoi .khung { padding-top: 40px; }
+    footer { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; }
+    footer i { display: none; }
+    footer span { display: inline-flex; align-items: center; min-height: 44px; }
+  }
 
   /* ================= MÁY TÍNH BẢNG ================= */
   @media (min-width: 640px) {
@@ -331,6 +347,7 @@
     .cua-hang { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 959px) {
+    footer { padding-bottom: calc(24px + 70px + env(safe-area-inset-bottom)); }
     .dau { flex-direction: column; min-height: 0; }
     .dau-luoi { order: 1; padding-bottom: 10px; }
     .dau .canh { order: 2; position: relative; flex: none; height: min(100vw, 560px); margin-top: -30px; }
@@ -424,6 +441,12 @@
   <a href="mailto:hotro.tieumac@gmail.com">hotro.tieumac@gmail.com</a><i>·</i><a href="index.html">Chính sách</a><i>·</i><a href="dieu-khoan.html">Điều khoản</a><i>·</i><span>© Tiểu Mặc</span>
 </footer>
 
+<div class="thanh" id="thanh" aria-label="Tải ứng dụng">
+  <img src="icon.png" alt="">
+  <div><b>Tiểu Mặc</b><small>Miễn phí · không quảng cáo</small></div>
+  <a id="thanh-tai" href="#tai-app">Tải miễn phí</a>
+</div>
+
 <template id="mau-nut">
   <a class="nut" data-may="android" href="https://play.google.com/store/apps/details?id=com.tieumac.app">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7z"/><path fill="#fbbc04" d="M16.9 15.2l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2z"/><path fill="#ea4335" d="M17 15.1 13.6 11.8 3.6 21.8c.4.4 1 .4 1.7.1L17 15.1"/><path fill="#4285f4" d="M17 8.5 5.3 2.1c-.7-.4-1.3-.3-1.7.1l10 9.6z"/></svg>
@@ -492,12 +515,27 @@
     a.href += '&referrer=' + encodeURIComponent(tham);
     if (APPLE_PT) i.href += '?pt=' + APPLE_PT + '&ct=' + encodeURIComponent(nguon + (chienDich ? '_' + chienDich : '')) + '&mt=8';
     [a, i].forEach(function (n) {
-      n.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: n.dataset.may === 'ios' ? 'app_store' : 'google_play' }); });
+      n.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: n.dataset.may === 'ios' ? 'app_store' : 'google_play', vi_tri: 'cuoi_trang' }); });
     });
     if (ios) { i.classList.add('chinh'); nut.insertBefore(i, a); }
     else if (android) { a.classList.add('chinh'); }
     o.appendChild(nut);
   });
+  // ---------- Thanh tải dính đáy (dưới 960px) ----------
+  var thanh = document.getElementById('thanh'), thanhTai = document.getElementById('thanh-tai');
+  var linkPlay = document.querySelector('[data-cua-hang] [data-may=android]');
+  var linkIos = document.querySelector('[data-cua-hang] [data-may=ios]');
+  if (ios || android) {
+    thanhTai.href = (ios ? linkIos : linkPlay).href;
+    thanhTai.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: ios ? 'app_store' : 'google_play', vi_tri: 'thanh_day' }); });
+  }
+  var cuoiTrang = document.getElementById('tai-app'), daThayCuoi = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (ds) { daThayCuoi = ds[0].isIntersecting; capNhatThanh(); }, { threshold: .25 }).observe(cuoiTrang);
+  }
+  function capNhatThanh() { thanh.classList.toggle('hien', !daThayCuoi); }
+  setTimeout(capNhatThanh, dong ? 0 : 600);
+
   // Thanh trên có nền giấy + viền khi đã lướt xuống.
   var tren = document.querySelector('.tren');
   function nen() { tren.classList.toggle('noi', scrollY > 10); }
