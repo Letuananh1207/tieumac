@@ -108,7 +108,8 @@
   .nut-dau { display: grid; gap: 10px; max-width: 320px; margin: 18px auto 0; }
   .nut-dau .nut { min-height: 54px; padding: 8px 16px; box-shadow: 4px 4px 0 var(--do); }
   .nut-dau .nut b { font-size: 18px; }
-  .dau-chu .ghi-dau { margin: 8px auto 0; font-size: 13px; color: var(--nhat); max-width: none; }
+  .nut-dau .nut { text-align: left; }
+  .dau-chu .dan-ngan { display: none; }
   @media (min-width: 640px) { .nut-dau.hai { grid-template-columns: 1fr 1fr; max-width: 460px; } }
 
   /* ================= ĐẦU TRANG: cảnh tràn màn hình ================= */
@@ -399,7 +400,10 @@
     .nut-dau { max-width: 280px; margin-top: 16px; }
     .nut-dau .nut { min-height: 50px; padding: 6px 14px; box-shadow: 3px 3px 0 var(--do); }
     .nut-dau .nut b { font-size: 16px; }
-    .dau-chu .ghi-dau { font-size: 12px; margin-top: 7px; }
+    /* Màn đầu điện thoại chỉ còn: tiêu đề → một câu dẫn → một nút. */
+    .loi-dan { display: none; }
+    .dau-chu .dan-ngan { display: block; margin: 0 auto; max-width: 30ch; font-size: 15px; line-height: 1.5; color: #3d3830; text-wrap: balance; }
+    .nut-dau { margin-top: 14px; }
     .dau .canh { height: 76vw; margin-top: -18px; }
     .ben-trong { padding: 44px 0 22px; }
     .vui { padding: 40px 0 44px; }
@@ -454,8 +458,8 @@
         <p>Mỗi chữ là một trang truyện, mỗi trang truyện là một điều bất ngờ.</p>
         <p>Bạn sẽ thấy mình mong tới ngày mai để mở chữ tiếp theo.</p>
       </div>
+      <p class="dan-ngan">Học chữ Hán cũng có thể như thế:<br>mỗi chữ là một trang truyện.</p>
       <div class="nut-dau" data-nut-dau></div>
-      <p class="ghi-dau">Miễn phí · không quảng cáo</p>
     </div>
   </div>
 </header>
@@ -578,6 +582,7 @@
     if (ios) { i.classList.add('chinh'); nut.insertBefore(i, a); }
     else if (android) { a.classList.add('chinh'); }
     // Màn đầu trên điện thoại: chỉ một nút của đúng cửa hàng.
+    if (chiMot) [a, i].forEach(function (n) { n.querySelector('small').textContent = 'Tải miễn phí trên'; });
     if (chiMot && ios) a.remove();
     else if (chiMot && android) i.remove();
     else o.classList.add('hai');
