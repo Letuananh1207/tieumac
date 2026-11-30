@@ -340,6 +340,12 @@
   .cham-quat { justify-content: center; margin-top: 4px; }
   .cham-quat i.on::after { display: none; }
   @media (min-width: 900px) { .cham-quat { display: none; } }
+  /* Băng ảnh vuốt ngang (dưới 900px): thẻ khuất bên phải không chờ "hiện dần" — nếu chờ, khi vuốt tới chúng
+     trượt từ dưới lên trông như trang cuộn dọc. Vuốt tới cuối băng không kéo theo cả trang. */
+  @media (max-width: 899px) {
+    .js .quat figure[data-vao] { opacity: 1; transform: none; transition: none; }
+    .quat { overscroll-behavior-x: contain; }
+  }
 
   /* ================= ĐIỆN THOẠI: làm gọn ================= */
   @media (max-width: 639px) {
