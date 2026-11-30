@@ -290,7 +290,7 @@
     .js .quat figure[data-vao].vao { opacity: 1; }
   }
   /* ================= LỜI MỜI CUỐI: cảnh cung điện ================= */
-  .cuoi { position: relative; margin-top: 0; padding-bottom: 56px; overflow: hidden; background: #2E3A5C; color: #fff; }
+  .cuoi { position: relative; margin-top: 0; padding-bottom: 30px; overflow: hidden; background: #2E3A5C; color: #fff; }
   .cuoi .canh { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(230px, calc(100vw / 4.5)); object-fit: cover; object-position: 50% 100%; }
   .cuoi .khung { position: relative; z-index: 2; text-align: center; padding-top: 44px; }
   .cuoi h2 { font-size: clamp(26px, 3.6vw, 38px); margin-bottom: 6px; color: #fff; }
@@ -432,6 +432,7 @@
     .nut small { font-size: 10.5px; }
     .nut .mui { font-size: 18px; }
     .meo { font-size: 11.5px; }
+    .cuoi { padding-bottom: 22px; }
     footer { font-size: 12px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
   }
 </style>
@@ -588,8 +589,8 @@
     [a, i].forEach(function (n) {
       n.addEventListener('click', function () { guiSuKien('tai_bam_cua_hang', { cua_hang: n.dataset.may === 'ios' ? 'app_store' : 'google_play', vi_tri: viTri }); });
     });
-    if (ios) { i.classList.add('chinh'); nut.insertBefore(i, a); }
-    else if (android) { a.classList.add('chinh'); }
+    // Hai nút giống nhau trên mọi máy (không tô nổi theo loại máy), App Store trước.
+    nut.insertBefore(i, a);
     o.appendChild(nut);
   }
   document.querySelectorAll('[data-cua-hang]').forEach(function (o) { dungNut(o, 'cuoi_trang'); });
