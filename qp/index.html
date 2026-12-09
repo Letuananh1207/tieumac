@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiểu Mặc — Học chữ Hán qua truyện tranh</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://tieumachocchuhan.io.vn/">
+<!-- Mã QR Google Play ở màn cuối video: ghi một lượt (nguồn video_qr) rồi mở thẳng cửa hàng, có gắn nguồn. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var cd = String(q.get('cd') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  var nguon = 'video_qr';
+  var den = 'https://play.google.com/store/apps/details?id=com.tieumac.app&referrer=' + encodeURIComponent('utm_source=' + nguon + '&utm_medium=qr' + (cd ? '&utm_campaign=' + cd : ''));
+  try {
+    var ua = navigator.userAgent || '';
+    var body = JSON.stringify({ api_key: 'phc_rHQ4sSxqZP74rzVPAijsTibXWJxCxPjTppZR2JEm9GKg', event: '$pageview',
+      distinct_id: 'web-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
+      properties: { $process_person_profile: false, $current_url: location.href, $pathname: location.pathname,
+        $referrer: document.referrer || '$direct', nguon: nguon, chien_dich: cd || null, cua_hang: 'google_play',
+        may: /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : 'khac' } });
+    navigator.sendBeacon('https://us.i.posthog.com/e/', new Blob([body], { type: 'text/plain' }));
+  } catch (e) {}
+  setTimeout(function () { location.replace(den); }, 150);
+})();
+</script>
+<meta http-equiv="refresh" content="2; url=../?nguon=video_qr">
+</head>
+<body><p><a href="../?nguon=video_qr">Mở trang Tiểu Mặc</a></p></body>
+</html>
