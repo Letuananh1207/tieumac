@@ -635,7 +635,7 @@
   // Không có tham số thì đoán theo trang trước / trình duyệt nhúng; còn lại là "truc_tiep".
   // Gửi PostHog ẩn danh (không cookie, không hồ sơ người dùng): lượt xem trang + lượt bấm nút cửa hàng.
   var PH_KEY = 'phc_rHQ4sSxqZP74rzVPAijsTibXWJxCxPjTppZR2JEm9GKg', PH_HOST = 'https://us.i.posthog.com';
-  var APPLE_PT = ''; // Provider token của App Store Connect (Analytics → Campaigns) — có thì link iOS mang nguồn.
+  var APPLE_PT = '129737038'; // Provider token của App Store Connect (Analytics → Campaigns) — có thì link iOS mang nguồn.
   var q = new URLSearchParams(location.search);
   var sach = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); };
   var nguon = sach(q.get('nguon') || q.get('utm_source'));

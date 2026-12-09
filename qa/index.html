@@ -12,7 +12,7 @@
   var q = new URLSearchParams(location.search);
   var cd = String(q.get('cd') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
   var nguon = 'video_qr';
-  var APPLE_PT = ''; // Provider token App Store Connect — giống index.html; có thì link iOS mang nguồn.
+  var APPLE_PT = '129737038'; // Provider token App Store Connect — giống index.html; có thì link iOS mang nguồn.
   var den = 'https://apps.apple.com/vn/app/id6832192416' + (APPLE_PT ? '?pt=' + APPLE_PT + '&ct=' + encodeURIComponent(nguon + (cd ? '_' + cd : '')) + '&mt=8' : '');
   try {
     var ua = navigator.userAgent || '';
